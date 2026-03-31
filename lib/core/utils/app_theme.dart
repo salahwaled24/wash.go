@@ -14,7 +14,20 @@ ThemeData theme() {
     appBarTheme: const AppBarTheme(backgroundColor: Colors.white),
     primaryColor: AppColors.primaryColor,
     scaffoldBackgroundColor: AppColors.whiteColor,
-
+textTheme: TextTheme(
+  bodyMedium: TextStyle(
+    fontWeight: FontWeight.w400,
+    fontSize: 16,
+    fontFamily: AppConstants.textFamily,
+    color: AppColors.whiteColor,
+  ),
+  bodyLarge: TextStyle(
+    fontWeight: FontWeight.w400,
+    fontSize: 20,
+    fontFamily: AppConstants.textFamily,
+    color: AppColors.scanderyColor
+  )
+),
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       backgroundColor: Colors.white,
       elevation: 0,

@@ -75,6 +75,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pleaseEnterYourPassword => 'يرجى إدخال كلمة المرور';
 
   @override
+  String get pleaseEnterYourFullName => 'يرجي ادخال الاسم';
+
+  @override
+  String get pleasEnterYourEmail => 'يرجي ادخال البريد الالكتروني';
+
+  @override
   String get passwordMustBeAtLeast8Characters => 'يجب أن تكون كلمة المرور 6 أحرف على الأقل';
 
   @override
@@ -226,4 +232,231 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get thePhoneNumberMustBe9Digits => 'رقم الجوال يجب أن يكون 9 أرقام';
+
+  @override
+  String get onboardingTitle => 'جايين نضبطك';
+
+  @override
+  String get onboardingSubtitle => 'فريق متخصص في غسيل السيارات';
+
+  @override
+  String get previous => 'السابق';
+
+  @override
+  String get guestLogin => 'الدخول كـ زائر';
+
+  @override
+  String get newRegister => 'تسجيل جديد';
+
+  @override
+  String get fullName => 'الاسم الكامل';
+
+  @override
+  String get email => 'البريد الالكتروني';
+
+  @override
+  String get agreeToTerms => 'الموافقة على الشروط والاحكام';
+
+  @override
+  String get myVehicles => 'مركباتي';
+
+  @override
+  String get subscriptionsTab => 'الاشتراكات';
+
+  @override
+  String get currentSubscriptions => 'الاشتراكات الحالية';
+
+  @override
+  String get previousSubscriptions => 'الاشتراكات السابقة';
+
+  @override
+  String get noVehiclesFound => 'لا توجد مركبات لديك';
+
+  @override
+  String get addVehicle => 'إضافة مركبة';
+
+  @override
+  String get home => 'الرئيسية';
+
+  @override
+  String get welcome => 'مرحباً بك';
+
+  @override
+  String get helloGreeting => 'مرحبًا 👋';
+
+  @override
+  String get tryTrialWash => 'جرب غسيلك التجريبي واستمتع';
+
+  @override
+  String get tryNow => 'جرب الآن';
+
+  @override
+  String get packages => 'الباقات';
+
+  @override
+  String get searchHere => 'ابحث هنا';
+
+  @override
+  String get awesomeWashPackage => 'باقة الـ غسيل الرهيبة';
+
+  @override
+  String get price => 'السعر';
+
+  @override
+  String get packageDescriptionPlaceholder => 'وصف للمنتج ووصف تعريفي للباقة يوضح تفاصيل الخدمة';
+
+  @override
+  String get washProcess => 'عملية غسيل';
+
+  @override
+  String get renewPackage => 'تجديد الباقة';
+
+  @override
+  String get ratePackage => 'تقييم الباقة';
+
+  @override
+  String get profile => 'الملف الشخصي';
+
+  @override
+  String get mySubscriptions => 'اشتراكاتي';
+
+  @override
+  String get help => 'المساعدة';
+
+  @override
+  String get notifications => 'الإشعارات';
+
+  @override
+  String get menu => 'القائمة';
+
+  @override
+  String get filter => 'فلترة';
+
+  @override
+  String get reset => 'إعادة تعيين';
+
+  @override
+  String get topRated => 'الأعلى تقييماً';
+
+  @override
+  String get highestPrice => 'الأعلى سعراً';
+
+  @override
+  String get lowestPrice => 'الأقل سعراً';
+
+  @override
+  String remainingWashes(Object count) {
+    return '$count غسلات متبقية';
+  }
+
+  @override
+  String get washesLeftHint => 'الغسلات المتبقية سيتم تفعيلها بالباقة القادمة';
+
+  @override
+  String get contactUs => 'تواصل معنا';
+
+  @override
+  String get termsAndConditions => 'الشروط والاحكام';
+
+  @override
+  String get submitButton => 'إرسال';
+
+  @override
+  String get successMessage => 'تم إرسال الطلب بنجاح';
+
+  @override
+  String get scheduleAppointment => 'جدولة الموعد';
+
+  @override
+  String get shareExperience => 'شاركنا تجربتك بتقييم الخدمة';
+
+  @override
+  String get writeCommentHint => 'حابب تكتب لنا تعليق عن الخدمة؟';
+
+  @override
+  String get rating => 'التقييم';
+
+  @override
+  String get subject => 'الموضوع';
+
+  @override
+  String get messageHint => 'اكتب لنا .. استفسارك';
+
+  @override
+  String get fillAllFields => 'الرجاء تعبئة جميع الحقول';
+
+  @override
+  String get dayAndDate => 'اليوم والتاريخ';
+
+  @override
+  String get continueButton => 'متابعة';
+
+  @override
+  String get nextAppointmentLabel => 'موعدك القادم';
+
+  @override
+  String get setWashScheduleTitle => 'حدد موعد الغسلات';
+
+  @override
+  String get organizeScheduleButton => 'تنظيم الجدولة';
+
+  @override
+  String get saveButton => 'حفظ';
+
+  @override
+  String get termsAndConditionsContent => 'توضح هذه السياسة كيفية جمع بياناتك الشخصية واستخدامها وحمايتها.\nتعمل إيزاك بصفتها مدير بيانات (Data Controller)\nفيما يتعلق بالبيانات الشخصية التي تتم معالجتها.\nبقيامك بتزويدنا ببياناتك الشخصية أو باستخدامك لخدماتنا، فإنك تقرّ بموافقتك على جمع ومعالجة واستخدام بياناتك وفقاً لهذه السياسة.\nوفي حال عدم موافقتك، يرجى الامتناع عن تزويدنا ببياناتك، مع العلم أن عدم تقديم بعض البيانات قد يحد من قدرتنا على تقديم خدماتنا أو الرد على استفساراتك.';
+
+  @override
+  String get packageTitle => 'باقة الغسيل الذهبية';
+
+  @override
+  String get description => 'وصف المنتج ووصف تعريفي الباقة ووصف المنتج ووصف تعريفي الباقة';
+
+  @override
+  String get deleteAccount => 'حذف الحساب';
+
+  @override
+  String get editProfile => 'تعديل البيانات';
+
+  @override
+  String get confirmDeleteAccountQuestion => 'هل تود حذف الحساب ؟';
+
+  @override
+  String get confirm => 'تأكيد';
+
+  @override
+  String get addCar => 'إضافة مركبة';
+
+  @override
+  String get noCars => 'لا توجد مركبات لديك';
+
+  @override
+  String get saveCar => 'حفظ المركبة';
+
+  @override
+  String get deleteCar => 'حذف المركبة؟';
+
+  @override
+  String get carType => 'نوع السيارة';
+
+  @override
+  String get carSize => 'حجم السيارة';
+
+  @override
+  String get privateCar => 'خاص';
+
+  @override
+  String get publicCar => 'عام';
+
+  @override
+  String get oman => 'عُمان';
+
+  @override
+  String get sedan => 'سيدان';
+
+  @override
+  String get savedSuccessfully => 'تم الحفظ بنجاح';
+
+  @override
+  String get vehicles => 'المركبات';
 }

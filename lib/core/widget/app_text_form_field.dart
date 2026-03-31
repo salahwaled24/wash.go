@@ -13,17 +13,23 @@ class AppTextFormField extends StatelessWidget {
     this.isPassword = false,
     this.prefix,
     this.hintText,
+    this.minLines = 1,
+    this.textAlign = TextAlign.center,
+    this.readOnly = false,
+    this.enabled = true,
   });
-
+  final TextAlign textAlign;
   final TextInputType? keyboardType;
   final bool obscureText;
   final bool isPassword;
+  final bool readOnly;
+  final bool enabled;
   final TextEditingController? controller;
   final String? Function(String?)? validator;
   final FocusNode? focusNode;
   final Widget? prefix;
   final String? hintText;
-
+final int minLines;
   static const _borderRadius = BorderRadius.all(Radius.circular(16));
 
   @override
@@ -33,7 +39,7 @@ class AppTextFormField extends StatelessWidget {
         borderRadius: _borderRadius,
         boxShadow: [
           BoxShadow(
-            color: Color(0x1A000000), // بدل withOpacity
+            color: Color(0x1A000000),
             blurRadius: 8,
             offset: Offset(0, 3),
           ),
@@ -41,12 +47,18 @@ class AppTextFormField extends StatelessWidget {
       ),
       child: TextFormField(
         keyboardType: keyboardType,
-        textAlign: TextAlign.center,
+        textAlign: textAlign,
         obscureText: obscureText || isPassword,
         controller: controller,
         validator: validator,
         focusNode: focusNode,
-        maxLines: 1,
+        readOnly: readOnly,
+        enabled: enabled,
+        maxLines: minLines,
+        style: TextStyle(
+          fontSize: 16,
+          color: AppColors.blackColor
+        ),
         decoration: InputDecoration(
           fillColor: AppColors.whiteColor,
           prefix: prefix,

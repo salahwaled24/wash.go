@@ -227,6 +227,18 @@ abstract class AppLocalizations {
   /// **'Please enter your password'**
   String get pleaseEnterYourPassword;
 
+  /// No description provided for @pleaseEnterYourFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your full name'**
+  String get pleaseEnterYourFullName;
+
+  /// No description provided for @pleasEnterYourEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your email'**
+  String get pleasEnterYourEmail;
+
   /// No description provided for @passwordMustBeAtLeast8Characters.
   ///
   /// In en, this message translates to:
@@ -532,6 +544,456 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The phone number must be 9 digits.'**
   String get thePhoneNumberMustBe9Digits;
+
+  /// No description provided for @onboardingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Here to serve you'**
+  String get onboardingTitle;
+
+  /// No description provided for @onboardingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A specialized car washing team'**
+  String get onboardingSubtitle;
+
+  /// No description provided for @previous.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get previous;
+
+  /// No description provided for @guestLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest Login'**
+  String get guestLogin;
+
+  /// No description provided for @newRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'New Register'**
+  String get newRegister;
+
+  /// No description provided for @fullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Name'**
+  String get fullName;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @agreeToTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept terms and conditions'**
+  String get agreeToTerms;
+
+  /// No description provided for @myVehicles.
+  ///
+  /// In en, this message translates to:
+  /// **'My Vehicles'**
+  String get myVehicles;
+
+  /// No description provided for @subscriptionsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions'**
+  String get subscriptionsTab;
+
+  /// No description provided for @currentSubscriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Subscriptions'**
+  String get currentSubscriptions;
+
+  /// No description provided for @previousSubscriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous Subscriptions'**
+  String get previousSubscriptions;
+
+  /// No description provided for @noVehiclesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no vehicles'**
+  String get noVehiclesFound;
+
+  /// No description provided for @addVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Vehicle'**
+  String get addVehicle;
+
+  /// No description provided for @home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get home;
+
+  /// No description provided for @welcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get welcome;
+
+  /// No description provided for @helloGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello 👋'**
+  String get helloGreeting;
+
+  /// No description provided for @tryTrialWash.
+  ///
+  /// In en, this message translates to:
+  /// **'Try your trial wash and enjoy'**
+  String get tryTrialWash;
+
+  /// No description provided for @tryNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Now'**
+  String get tryNow;
+
+  /// No description provided for @packages.
+  ///
+  /// In en, this message translates to:
+  /// **'Packages'**
+  String get packages;
+
+  /// No description provided for @searchHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Search here'**
+  String get searchHere;
+
+  /// No description provided for @awesomeWashPackage.
+  ///
+  /// In en, this message translates to:
+  /// **'Awesome Wash Package'**
+  String get awesomeWashPackage;
+
+  /// No description provided for @price.
+  ///
+  /// In en, this message translates to:
+  /// **'price'**
+  String get price;
+
+  /// No description provided for @packageDescriptionPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Product description and package overview detailing the service'**
+  String get packageDescriptionPlaceholder;
+
+  /// No description provided for @washProcess.
+  ///
+  /// In en, this message translates to:
+  /// **'Wash process'**
+  String get washProcess;
+
+  /// No description provided for @renewPackage.
+  ///
+  /// In en, this message translates to:
+  /// **'Renew Package'**
+  String get renewPackage;
+
+  /// No description provided for @ratePackage.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate Package'**
+  String get ratePackage;
+
+  /// No description provided for @profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profile;
+
+  /// No description provided for @mySubscriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'My Subscriptions'**
+  String get mySubscriptions;
+
+  /// No description provided for @help.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get help;
+
+  /// No description provided for @notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifications;
+
+  /// No description provided for @menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu'**
+  String get menu;
+
+  /// No description provided for @filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get filter;
+
+  /// No description provided for @reset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get reset;
+
+  /// No description provided for @topRated.
+  ///
+  /// In en, this message translates to:
+  /// **'Top Rated'**
+  String get topRated;
+
+  /// No description provided for @highestPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest Price'**
+  String get highestPrice;
+
+  /// No description provided for @lowestPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest Price'**
+  String get lowestPrice;
+
+  /// No description provided for @remainingWashes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} Remaining Washes'**
+  String remainingWashes(Object count);
+
+  /// No description provided for @washesLeftHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining washes will be activated in the next package'**
+  String get washesLeftHint;
+
+  /// No description provided for @contactUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Us'**
+  String get contactUs;
+
+  /// No description provided for @termsAndConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms & Conditions'**
+  String get termsAndConditions;
+
+  /// No description provided for @submitButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get submitButton;
+
+  /// No description provided for @successMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent successfully'**
+  String get successMessage;
+
+  /// No description provided for @scheduleAppointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule Appointment'**
+  String get scheduleAppointment;
+
+  /// No description provided for @shareExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your experience by rating the service'**
+  String get shareExperience;
+
+  /// No description provided for @writeCommentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Would you like to write a comment about the service?'**
+  String get writeCommentHint;
+
+  /// No description provided for @rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get rating;
+
+  /// No description provided for @subject.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get subject;
+
+  /// No description provided for @messageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write us your inquiry..'**
+  String get messageHint;
+
+  /// No description provided for @fillAllFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Please fill out all fields'**
+  String get fillAllFields;
+
+  /// No description provided for @dayAndDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Day and Date'**
+  String get dayAndDate;
+
+  /// No description provided for @continueButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueButton;
+
+  /// No description provided for @nextAppointmentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Next Appointment'**
+  String get nextAppointmentLabel;
+
+  /// No description provided for @setWashScheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Wash Schedule'**
+  String get setWashScheduleTitle;
+
+  /// No description provided for @organizeScheduleButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Organize Schedule'**
+  String get organizeScheduleButton;
+
+  /// No description provided for @saveButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get saveButton;
+
+  /// No description provided for @termsAndConditionsContent.
+  ///
+  /// In en, this message translates to:
+  /// **'This policy explains how we collect, use, and protect your personal data.\nWashGo acts as a Data Controller\nregarding the personal data being processed.\nBy providing us with your personal data or using our services, you acknowledge your consent to the collection, processing, and use of your data in accordance with this policy.\nIf you do not agree, please refrain from providing us with your data, bearing in mind that not providing some data may limit our ability to provide our services or respond to your inquiries.'**
+  String get termsAndConditionsContent;
+
+  /// No description provided for @packageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Golden Wash Package'**
+  String get packageTitle;
+
+  /// No description provided for @description.
+  ///
+  /// In en, this message translates to:
+  /// **'Product description and package definition Product description and package definition'**
+  String get description;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account'**
+  String get deleteAccount;
+
+  /// No description provided for @editProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Profile'**
+  String get editProfile;
+
+  /// No description provided for @confirmDeleteAccountQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to delete the account?'**
+  String get confirmDeleteAccountQuestion;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @addCar.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Vehicle'**
+  String get addCar;
+
+  /// No description provided for @noCars.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no vehicles'**
+  String get noCars;
+
+  /// No description provided for @saveCar.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Vehicle'**
+  String get saveCar;
+
+  /// No description provided for @deleteCar.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Vehicle?'**
+  String get deleteCar;
+
+  /// No description provided for @carType.
+  ///
+  /// In en, this message translates to:
+  /// **'Car Type'**
+  String get carType;
+
+  /// No description provided for @carSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Car Size'**
+  String get carSize;
+
+  /// No description provided for @privateCar.
+  ///
+  /// In en, this message translates to:
+  /// **'Private'**
+  String get privateCar;
+
+  /// No description provided for @publicCar.
+  ///
+  /// In en, this message translates to:
+  /// **'Public'**
+  String get publicCar;
+
+  /// No description provided for @oman.
+  ///
+  /// In en, this message translates to:
+  /// **'Oman'**
+  String get oman;
+
+  /// No description provided for @sedan.
+  ///
+  /// In en, this message translates to:
+  /// **'Sedan'**
+  String get sedan;
+
+  /// No description provided for @savedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved Successfully'**
+  String get savedSuccessfully;
+
+  /// No description provided for @vehicles.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicles'**
+  String get vehicles;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

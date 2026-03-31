@@ -1,94 +1,140 @@
 import 'package:flutter/material.dart';
+import 'package:user_wash_go/core/service/localization_heleper.dart';
 
 import '../utils/app_colors.dart';
+import '../utils/app_radius.dart';
+import '../utils/app_spacing.dart';
+import '../utils/app_text_style.dart';
 
-class DialogUtils {
-  static showLoading({required BuildContext context, required String message}) {
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 25,
-            vertical: 50,
-          ),
-          content: Row(
-            children: [
-              CircularProgressIndicator(color: AppColors.primaryColor),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Text(
-                  message,
-                  style: const TextStyle(color: Colors.grey),
+class AppConfirmDialog extends StatelessWidget {
+  final String message;
+  final String confirmText;
+  final String cancelText;
+  final VoidCallback onConfirm;
+
+  const AppConfirmDialog({
+    super.key,
+    required this.message,
+    required this.confirmText,
+    required this.cancelText,
+    required this.onConfirm,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      backgroundColor: AppColors.whiteColor,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.r20),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.s24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            /// 🔹 Message
+            Text(
+              message,
+              style: AppTextStyles.inter400_16.copyWith(
+                color: AppColors.scanderyColor,
+                fontSize: 18,
+              ),
+              textAlign: TextAlign.center,
+            ),
+
+            const SizedBox(height: AppSpacing.s32),
+
+            Row(
+              children: [
+                Expanded(
+                  child: DialogButton(
+                    text: cancelText,
+                    backgroundColor: AppColors.whiteColor,
+                    isOutlined: true,
+                    onTap: () => Navigator.pop(context),
+                  ),
                 ),
-              ),
-            ],
-          ),
-        );
-      },
+                const SizedBox(width: AppSpacing.s12),
+                Expanded(
+                  child: DialogButton(
+                    text: confirmText,
+                    backgroundColor: AppColors.primaryColor,
+                    onTap: () {
+                      Navigator.pop(context);
+                      onConfirm();
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
+}
 
-  static hideLoading(BuildContext context) {
-    Navigator.pop(context);
-  }
+Future<void> showAppConfirmDialog(
+    BuildContext context, {
+      required String message,
+      required VoidCallback onConfirm,
+    }) {
+  final l10n = context.l10n;
 
-  static showMessage({
-    required BuildContext context,
-    required String message,
-    String title = "",
-    String? postActionName,
-    void Function()? postAction,
-    String? negativeActionName,
-    void Function()? negativeAction,
-  }) {
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (BuildContext dialogContext) {
-        List<Widget> actions = [];
+  return showDialog(
+    context: context,
+    builder: (_) => AppConfirmDialog(
+      message: message,
+      confirmText: l10n.confirm,
+      cancelText: l10n.cancel,
+      onConfirm: onConfirm,
+    ),
+  );
+}
+class DialogButton extends StatelessWidget {
+  final String text;
+  final Color backgroundColor;
+  final bool isOutlined;
+  final VoidCallback onTap;
 
-        if (postActionName != null) {
-          actions.add(
-            TextButton(
-              onPressed: () {
-                Navigator.pop(dialogContext);
-                postAction?.call();
-              },
-              child: Text(
-                postActionName,
-                style: TextStyle(color: AppColors.primaryColor),
-              ),
-            ),
-          );
-        }
+  const DialogButton({
+    super.key,
+    required this.text,
+    required this.backgroundColor,
+    this.isOutlined = false,
+    required this.onTap,
+  });
 
-        if (negativeActionName != null) {
-          actions.add(
-            TextButton(
-              onPressed: () {
-                Navigator.pop(dialogContext);
-                negativeAction?.call();
-              },
-              child: Text(
-                negativeActionName,
-                style: TextStyle(color: AppColors.primaryColor),
-              ),
-            ),
-          );
-        }
-
-        return Directionality(
-          textDirection: TextDirection.rtl,
-          child: AlertDialog(
-            content: Text(message, ),
-            title: Text(title),
-            actions: actions,
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 44, // 🔥 ارتفاع ثابت زي التصميم
+      child: ElevatedButton(
+        onPressed: onTap,
+        style: ElevatedButton.styleFrom(
+          backgroundColor:
+          isOutlined ? AppColors.whiteColor : backgroundColor,
+          elevation: 0,
+          side: isOutlined
+              ? const BorderSide(color: AppColors.primaryColor)
+              : BorderSide.none,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadius.r32),
           ),
-        );
-      },
+          padding: const EdgeInsets.symmetric(
+            vertical: AppSpacing.s8,
+          ),
+        ),
+        child: Text(
+          text,
+          style: AppTextStyles.inter500_14.copyWith(
+            color: isOutlined
+                ? AppColors.primaryColor
+                : AppColors.scanderyColor,
+            fontSize: 14, // 🔥 مظبوط
+          ),
+        ),
+      ),
     );
   }
-
 }

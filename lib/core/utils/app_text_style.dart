@@ -11,17 +11,17 @@ abstract class AppTextStyles {
 
   static TextStyle get inter500_20 => TextStyle(
     fontFamily: AppConstants.textFamily,
-    fontWeight: FontWeight.w500,
+    fontWeight: FontWeight.w400,
     fontSize: _responsiveFontSize(20),
   );
   static TextStyle get inter500_14 => TextStyle(
     fontFamily: AppConstants.textFamily,
-    fontWeight: FontWeight.w500,
+    fontWeight: FontWeight.w400,
     fontSize: _responsiveFontSize(14),
   );
   static TextStyle get inter500_13 => TextStyle(
     fontFamily: AppConstants.textFamily,
-    fontWeight: FontWeight.w500,
+    fontWeight: FontWeight.w400,
     fontSize: _responsiveFontSize(13),
   );
 
@@ -44,13 +44,13 @@ abstract class AppTextStyles {
 
   static TextStyle get inter500_16 => TextStyle(
     fontFamily: AppConstants.textFamily,
-    fontWeight: FontWeight.w500,
+    fontWeight: FontWeight.w400,
     fontSize: _responsiveFontSize(16),
   );
 
   static TextStyle get inter600_12 => TextStyle(
     fontFamily: AppConstants.textFamily,
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w400,
     fontSize: _responsiveFontSize(12),
   );
   static TextStyle get inter600_18 => TextStyle(
@@ -105,14 +105,14 @@ abstract class AppTextStyles {
     fontSize: _responsiveFontSize(18),
   );
   static TextStyle get outfit700_20 => TextStyle(
-    fontFamily: 'Outfit',
+    fontFamily: AppConstants.textFamily,
     fontWeight: FontWeight.w700,
     fontSize: _responsiveFontSize(20),
     height: 1.2, // 120%
     letterSpacing: 0.3,
   );
   static TextStyle get outfitMedium_16 => TextStyle(
-    fontFamily: 'Outfit',
+    fontFamily: AppConstants.textFamily,
     fontWeight: FontWeight.w500,
     fontSize: _responsiveFontSize(16),
     height: 1.2, // 120%

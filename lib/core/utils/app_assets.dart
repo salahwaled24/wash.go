@@ -5,19 +5,20 @@ const String svgPath = "assets/svg";
 const String jsonPath = "assets/json";
 
 abstract class ImageAssets {
-  static const String appLogo = '$imagePath/logo.profile.png';
-  static const String dummyImage = '$imagePath/dumyImage.png';
+  static const String onBoarding1 = '$imagePath/onBoarding1.png';
+  static const String onBoarding2 = '$imagePath/onBoarding2.png';
+  static const String washLogo="$imagePath/logo.profile.png";
 }
 
 abstract class IconAssets {
-  static const String deliveryMan="$iconPath/delivery-man.png";
-  static const String carSeat="$iconPath/car-seat (1).png";
-  static const String carWash="$iconPath/car-wash (2).png";
-  static const String userIcon="$iconPath/user (1).png";
-  static const String calendar="$iconPath/calendar.png";
-  static const String homeCar="$iconPath/homeCar.png";
-  static const String errorIcon="$iconPath/errorIcon.png";
-  static const String checkMarkIcon="$iconPath/checkMark.png";
+static const String carWheel="$iconPath/car-wheel.png";
+static const String subscribeIcon="$iconPath/subscribe.png";
+static const String homeIcon="$iconPath/homeIcon.png";
+static const String filterIcon="$iconPath/filterIcon.png";
+static const String crossIcon="$iconPath/crossIcon.png";
+static const String userIcon="$iconPath/userIcon.png";
+static const String checkMarkIcon="$iconPath/checkMarkIcon.png";
+static const String customerServiceIcon="$iconPath/customerServiceIcon.png";
 }
 
 abstract class AnimationAssets {}

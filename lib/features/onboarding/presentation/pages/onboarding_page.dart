@@ -1,0 +1,97 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:user_wash_go/core/utils/app_colors.dart';
+import 'package:user_wash_go/core/utils/constant_manager.dart';
+import 'package:user_wash_go/generated/l10n.dart';
+
+import '../../../../core/routes/pages_route.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../cubit/onboarding_cubit.dart';
+import '../widgets/onboarding_item_widget.dart';
+
+class OnboardingPage extends StatelessWidget {
+  const OnboardingPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    var tr = AppLocalizations.of(context)!;
+    return BlocProvider(
+      create: (context) => OnboardingCubit(),
+      child: Scaffold(
+        backgroundColor: AppColors.backgroundColor,
+        body: BlocConsumer<OnboardingCubit, OnboardingState>(
+          listener: (context, state) {
+            if (state is OnboardingFinished) {
+              Navigator.pushReplacementNamed(context, PagesRoute.signIn);
+            }
+          },
+          builder: (context, state) {
+            final cubit = context.read<OnboardingCubit>();
+            return Stack(
+              children: [
+                PageView(
+                  controller: cubit.pageController,
+                  onPageChanged: cubit.onPageChanged,
+                  physics: ClampingScrollPhysics(),
+
+                  children: [
+                    OnboardingItemWidget(
+                      imagePath: 'assets/images/onBoarding1.png',
+                      title: tr.onboardingTitle,
+                      subtitle: tr.onboardingSubtitle,
+                    ),
+                    OnboardingItemWidget(
+                      imagePath: 'assets/images/onBoarding2.png',
+                      title: tr.onboardingTitle,
+                      subtitle: tr.onboardingSubtitle,
+                    ),
+                  ],
+                ),
+                Positioned(
+                  bottom: 50,
+                  left: 24,
+                  right: 24,
+                  child: Directionality(
+                    textDirection: TextDirection.ltr,
+                    // forces Previous to be left, Next right
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        if (cubit.currentPage == 1)
+                          InkWell(
+                            onTap: cubit.previousPage,
+                            child: Text(
+                              tr.previous,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontFamily: AppConstants.textFamily,
+                                fontWeight: FontWeight.w400,
+                                fontSize: 20,
+                              ),
+                            ),
+                          )
+                        else
+                          const SizedBox.shrink(),
+
+                        InkWell(
+                          onTap: cubit.nextPage,
+                          child: Text(
+                            tr.next,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 18,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
