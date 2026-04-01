@@ -24,7 +24,6 @@ class VerifyCodeViewModel extends Cubit<VerifyCodeState> {
         emit(
           state.copyWith(
             requestState: RequestState.loaded,
-            loginResponse: result.data,
           ),
         );
         break;

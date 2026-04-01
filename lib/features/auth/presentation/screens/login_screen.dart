@@ -1,11 +1,15 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:user_wash_go/core/error/failure.dart';
 import 'package:user_wash_go/core/utils/app_theme.dart';
 import '../../../../core/common/request_state.dart';
 import '../../../../core/function/formate_phone_number.dart';
 import '../../../../core/routes/pages_route.dart';
+import '../../../../core/service/localization_service.dart';
 import '../../../../core/utils/app_assets.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/constant_manager.dart';
@@ -13,6 +17,7 @@ import '../../../../core/widget/app_text_form_field.dart';
 import '../../../../core/widget/custom_dialog.dart';
 import '../../../../core/widget/dialog_utils.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../../core/service/localization_heleper.dart';
 import '../manager/login_cubit/login_state.dart';
 import '../manager/login_cubit/login_view_model.dart';
 
@@ -40,10 +45,10 @@ class _LoginScreenState extends State<LoginScreen> {
   void _onLoginPressed(BuildContext context) {
     FocusScope.of(context).unfocus();
     if (_formKey.currentState!.validate()) {
-      // context.read<LoginViewModel>().login(
-      //   phone:PhoneUtils.formatPhoneForRequest(phoneController.text),
-      //   password: passwordController.text
-      // );
+      context.read<LoginViewModel>().login(
+        phone:PhoneUtils.formatPhoneForRequest(phoneController.text),
+        password: passwordController.text
+      );
     }
   }
 
@@ -54,6 +59,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     var tr = AppLocalizations.of(context)!;
+    final localeProvider = context.watch<LocaleProvider>();
 
     return BlocListener<LoginViewModel, LoginState>(
       listenWhen: (previous, current) =>
@@ -62,12 +68,16 @@ class _LoginScreenState extends State<LoginScreen> {
         if (state.requestState == RequestState.error) {
           DialogUtils.showMessage(
             context: context,
-            message: state.errorMessage ?? tr.error_unexpected,
+            locale: Localizations.localeOf(context),
+            message: state.errorMessage != null
+                ? context.appTr(state.errorMessage!)
+                : tr.error_unexpected,
             title: tr.error,
             postActionName: tr.ok,
           );
+          log("Login error: ${state.errorMessage}");
         } else if (state.requestState == RequestState.loaded) {
-          // Navigator.pushReplacementNamed(context, PagesRoute.home);
+          Navigator.pushReplacementNamed(context, PagesRoute.layout);
         }
       },
       child: WillPopScope(
@@ -77,7 +87,6 @@ class _LoginScreenState extends State<LoginScreen> {
         },
         child: Scaffold(
           backgroundColor: AppColors.whiteColor,
-          // Match the totally white design
           resizeToAvoidBottomInset: true,
           body: SafeArea(
             child: Center(
@@ -85,7 +94,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 physics: const BouncingScrollPhysics(),
                 padding: const EdgeInsets.symmetric(
                   horizontal: 32,
-                  vertical: 24,
                 ),
                 child: Form(
                   key: _formKey,
@@ -93,6 +101,28 @@ class _LoginScreenState extends State<LoginScreen> {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
+                      Align(
+                        alignment: Alignment.topRight,
+                        child: TextButton.icon(
+                          onPressed: () {
+                            if (localeProvider.locale.languageCode == 'ar') {
+                              localeProvider.changeLocale(const Locale('en'));
+                            } else {
+                              localeProvider.changeLocale(const Locale('ar'));
+                            }
+                          },
+                          icon: const Icon(Icons.language, color: AppColors.primaryColor),
+                          label: Text(
+                            localeProvider.locale.languageCode == 'ar' ? 'English' : 'عربي',
+                            style: const TextStyle(
+                              color: AppColors.primaryColor,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                        const _LoginHeader(),
                       const SizedBox(height: 64),
                       _PhoneInputField(controller: phoneController),
                       const SizedBox(height: 16),
@@ -339,6 +369,50 @@ class _LoginButton extends StatelessWidget {
                 ),
         );
       },
+    );
+  }
+}
+class _LoginHeader extends StatelessWidget {
+  const _LoginHeader();
+
+  @override
+  Widget build(BuildContext context) {
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Column(
+        children: [
+          Center(
+            child: Image.asset(
+              ImageAssets.washLogo,
+              width: 90,
+              height: 40,
+            ),
+          ),
+          const Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                "Wash",
+                style: TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.blueColor,
+                  fontFamily: AppConstants.textFamily,
+                ),
+              ),
+              Text(
+                "Go",
+                style: TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.scanderyColor,
+                  fontFamily: AppConstants.textFamily,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

@@ -102,18 +102,18 @@ class BackendErrorMapper {
       return 'error_unexpected';
     }
 
-    final message = backendMessage.toLowerCase();
+    final message = backendMessage.toLowerCase().replaceAll(' ', '');
 
-    if (message.contains('invalid password')) {
+    if (message.contains('invalidpassword')) {
       return 'error_invalid_password';
     }
 
     if (message.contains('invalidemailorphonenumber') ||
-        message.contains('invalid credentials')) {
+        message.contains('invalidcredentials')) {
       return 'error_invalid_credentials';
     }
 
-    if (message.contains('user not found')) {
+    if (message.contains('usernotfound')) {
       return 'error_user_not_found';
     }
 

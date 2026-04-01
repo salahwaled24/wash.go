@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../service/localization_service.dart';
 import '../utils/app_colors.dart';
 
 class DialogUtils {
@@ -37,12 +39,14 @@ class DialogUtils {
   static showMessage({
     required BuildContext context,
     required String message,
+    required Locale locale,
     String title = "",
     String? postActionName,
     void Function()? postAction,
     String? negativeActionName,
     void Function()? negativeAction,
   }) {
+
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -80,9 +84,15 @@ class DialogUtils {
         }
 
         return Directionality(
-          textDirection: TextDirection.rtl,
+          textDirection: locale == const Locale("ar")
+              ? TextDirection.rtl
+              : TextDirection.ltr,
           child: AlertDialog(
-            content: Text(message, ),
+            backgroundColor: AppColors.whiteColor,
+
+            content: Text(message, style: TextStyle(
+              color: AppColors.blackColor,
+            ),),
             title: Text(title),
             actions: actions,
           ),

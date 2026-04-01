@@ -16,10 +16,10 @@ class LoginResponseModel {
 
   factory LoginResponseModel.fromJson(Map<String, dynamic> json) {
     return LoginResponseModel(
-      fullName: json['fullName'],
-      phoneNumber: json['phoneNumber'],
-      cityId: json['cityId']??0,
-      token: json['token'],
+      fullName: json['fullName'] ?? "",
+      phoneNumber: json['phoneNumber'] ?? "",
+      cityId: json['cityId'] ?? 0,
+      token: json['token'] ?? "",
     );
   }
 

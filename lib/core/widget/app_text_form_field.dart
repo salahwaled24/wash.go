@@ -45,60 +45,63 @@ final int minLines;
           ),
         ],
       ),
-      child: TextFormField(
-        keyboardType: keyboardType,
-        textAlign: textAlign,
-        obscureText: obscureText || isPassword,
-        controller: controller,
-        validator: validator,
-        focusNode: focusNode,
-        readOnly: readOnly,
-        enabled: enabled,
-        maxLines: minLines,
-        style: TextStyle(
-          fontSize: 16,
-          color: AppColors.blackColor
-        ),
-        decoration: InputDecoration(
-          fillColor: AppColors.whiteColor,
-          prefix: prefix,
-          hintText: hintText,
-          hintStyle: const TextStyle(
-            color: Colors.grey,
-            fontSize: 14,
+      child: Directionality(
+        textDirection: TextDirection.ltr,
+        child: TextFormField(
+          keyboardType: keyboardType,
+          textAlign: textAlign,
+          obscureText: obscureText || isPassword,
+          controller: controller,
+          validator: validator,
+          focusNode: focusNode,
+          readOnly: readOnly,
+          enabled: enabled,
+          maxLines: minLines,
+          style: TextStyle(
+            fontSize: 16,
+            color: AppColors.blackColor
           ),
-          filled: true,
-          contentPadding: const EdgeInsets.symmetric(
-            vertical: 14,
-            horizontal: 20,
-          ),
-          border: const OutlineInputBorder(
-            borderRadius: _borderRadius,
-            borderSide: BorderSide.none,
-          ),
-          enabledBorder: const OutlineInputBorder(
-            borderRadius: _borderRadius,
-            borderSide: BorderSide.none,
-          ),
-          focusedBorder: const OutlineInputBorder(
-            borderRadius: _borderRadius,
-            borderSide: BorderSide(
-              color: AppColors.primaryColor,
-              width: 1.2,
+          decoration: InputDecoration(
+            fillColor: AppColors.whiteColor,
+            prefix: prefix,
+            hintText: hintText,
+            hintStyle: const TextStyle(
+              color: Colors.grey,
+              fontSize: 14,
             ),
-          ),
-          errorBorder: const OutlineInputBorder(
-            borderRadius: _borderRadius,
-            borderSide: BorderSide(
-              color: Colors.red,
-              width: 1.2,
+            filled: true,
+            contentPadding: const EdgeInsets.symmetric(
+              vertical: 14,
+              horizontal: 20,
             ),
-          ),
-          focusedErrorBorder: const OutlineInputBorder(
-            borderRadius: _borderRadius,
-            borderSide: BorderSide(
-              color: Colors.red,
-              width: 1.2,
+            border: const OutlineInputBorder(
+              borderRadius: _borderRadius,
+              borderSide: BorderSide.none,
+            ),
+            enabledBorder: const OutlineInputBorder(
+              borderRadius: _borderRadius,
+              borderSide: BorderSide.none,
+            ),
+            focusedBorder: const OutlineInputBorder(
+              borderRadius: _borderRadius,
+              borderSide: BorderSide(
+                color: AppColors.primaryColor,
+                width: 1.2,
+              ),
+            ),
+            errorBorder: const OutlineInputBorder(
+              borderRadius: _borderRadius,
+              borderSide: BorderSide(
+                color: Colors.red,
+                width: 1.2,
+              ),
+            ),
+            focusedErrorBorder: const OutlineInputBorder(
+              borderRadius: _borderRadius,
+              borderSide: BorderSide(
+                color: Colors.red,
+                width: 1.2,
+              ),
             ),
           ),
         ),

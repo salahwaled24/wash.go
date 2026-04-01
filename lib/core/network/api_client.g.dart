@@ -32,7 +32,7 @@ class _ApiClient implements ApiClient {
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            'https://washgo.easacc.online/api/EmployeeAuth/login',
+            'https://washgo.easacc.online/api/MobileAuth/login',
             queryParameters: queryParameters,
             data: _data,
           )
@@ -42,6 +42,34 @@ class _ApiClient implements ApiClient {
     late LoginResponseModel _value;
     try {
       _value = LoginResponseModel.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<String> register(Map<String, dynamic> body) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(body);
+    final _options = _setStreamType<String>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'https://washgo.easacc.online/api/MobileAuth/register',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<String>(_options);
+    late String _value;
+    try {
+      _value = _result.data!;
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
       rethrow;
@@ -60,7 +88,7 @@ class _ApiClient implements ApiClient {
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            'https://washgo.easacc.online/api/EmployeeAuth/send-code',
+            'https://washgo.easacc.online/api/MobileAuth/send-code',
             queryParameters: queryParameters,
             data: _data,
           )
@@ -78,29 +106,23 @@ class _ApiClient implements ApiClient {
   }
 
   @override
-  Future<LoginResponseModel> verifyCode(String phoneNumber, String code) async {
+  Future<dynamic> verifyCode(String phoneNumber, String code) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<LoginResponseModel>(
-      Options(method: 'POST', headers: _headers, extra: _extra)
+    final _options = _setStreamType<dynamic>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            'https://washgo.easacc.online/api/EmployeeAuth/verify-code/${phoneNumber}/${code}',
+            'https://washgo.easacc.online/api/MobileAuth/verify-code/${phoneNumber}/${code}',
             queryParameters: queryParameters,
             data: _data,
           )
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late LoginResponseModel _value;
-    try {
-      _value = LoginResponseModel.fromJson(_result.data!);
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options, response: _result);
-      rethrow;
-    }
+    final _result = await _dio.fetch(_options);
+    final _value = _result.data;
     return _value;
   }
 
@@ -115,7 +137,7 @@ class _ApiClient implements ApiClient {
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            'https://washgo.easacc.online/api/EmployeeAuth/reset-password',
+            'https://washgo.easacc.online/api/MobileAuth/reset-password',
             queryParameters: queryParameters,
             data: _data,
           )

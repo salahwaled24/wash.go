@@ -17,11 +17,14 @@ abstract class ApiClient {
   @POST(Endpoints.login)
   Future<LoginResponseModel> login(@Body() Map<String, dynamic> body);
 
+  @POST(Endpoints.register)
+  Future<String> register(@Body() Map<String, dynamic> body);
+
   @POST(Endpoints.sendCode)
   Future<String> sendCode(@Body() Map<String, dynamic> body);
 
-  @POST("${Endpoints.verifyCode}/{phoneNumber}/{code}")
-  Future<LoginResponseModel> verifyCode(
+  @GET("${Endpoints.verifyCode}/{phoneNumber}/{code}")
+  Future<dynamic> verifyCode(
       @Path("phoneNumber") String phoneNumber,
       @Path("code") String code,
       );

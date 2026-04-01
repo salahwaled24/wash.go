@@ -9,6 +9,7 @@ import '../../../../core/utils/constant_manager.dart';
 import '../../../../core/widget/custom_dialog.dart';
 import '../../../../core/widget/dialog_utils.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../../core/service/localization_heleper.dart';
 import '../manager/verify_code_cubit/verify_code_state.dart';
 import '../manager/verify_code_cubit/verify_code_view_model.dart';
 
@@ -37,7 +38,10 @@ class _OtpScreenState extends State<OtpScreen> {
         if (state.requestState == RequestState.error) {
           DialogUtils.showMessage(
             context: context,
-            message:state.errorMessage?? tr.error_unexpected,
+            locale: Localizations.localeOf(context),
+            message: state.errorMessage != null
+                ? context.appTr(state.errorMessage!)
+                : tr.error_unexpected,
             title: tr.error,
             postActionName: tr.ok,
           );
@@ -47,7 +51,7 @@ class _OtpScreenState extends State<OtpScreen> {
             PagesRoute.changePassword,
             arguments: {
               "code": otpController.text,
-              "loginResponse": state.loginResponse,
+              "phone": arg,
             },
           );
         }
@@ -86,17 +90,9 @@ class _OtpScreenState extends State<OtpScreen> {
                   return ElevatedButton(
                     onPressed: () {
                       if (otpController.text.length == 4) {
-                        // context.read<VerifyCodeViewModel>().verifyCode(
-                        //   arg,
-                        //   otpController.text,
-                        // );
-                        Navigator.pushNamed(
-                          context,
-                          PagesRoute.changePassword,
-                          arguments: {
-                            "code": otpController.text,
-                            "loginResponse": state.loginResponse,
-                          },
+                        context.read<VerifyCodeViewModel>().verifyCode(
+                          arg,
+                          otpController.text,
                         );
                       }
                     },

@@ -2,11 +2,16 @@ import 'package:bloc/bloc.dart';
 import 'package:injectable/injectable.dart';
 
 import '../../../../../core/common/request_state.dart';
+import '../../../../../core/common/result.dart';
+import '../../../data/repository/auth_repo.dart';
 import 'register_state.dart';
+
 
 @injectable
 class RegisterViewModel extends Cubit<RegisterState> {
-  RegisterViewModel() : super(const RegisterState());
+  final AuthRepository _repository;
+
+  RegisterViewModel(this._repository) : super(const RegisterState());
 
   Future<void> register({
     required String fullName,
@@ -22,15 +27,17 @@ class RegisterViewModel extends Cubit<RegisterState> {
       return;
     }
 
-    try {
-      // TODO: Implement actual repository call
-      await Future.delayed(const Duration(seconds: 1));
-      emit(state.copyWith(requestState: RequestState.loaded));
-    } catch (e) {
-      emit(state.copyWith(
-        requestState: RequestState.error,
-        errorMessage: e.toString(),
-      ));
+    var result = await _repository.register(phone, fullName, email, password);
+
+    switch (result) {
+      case Success<String>():
+        emit(state.copyWith(
+          requestState: RequestState.loaded,
+        ));
+      case Error<String>():
+        emit(state.copyWith(
+            requestState: RequestState.error,
+            errorMessage: result.failure.errorKey));
     }
   }
 }

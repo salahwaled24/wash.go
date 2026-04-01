@@ -10,6 +10,7 @@ import '../../../../core/widget/app_text_form_field.dart';
 import '../../../../core/widget/custom_dialog.dart';
 import '../../../../core/widget/dialog_utils.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../../core/service/localization_heleper.dart';
 import '../manager/send_code_cubit/send_code_state.dart';
 import '../manager/send_code_cubit/send_code_view_model.dart';
 
@@ -43,7 +44,10 @@ class _ForgetPasswordState extends State<ForgetPassword> {
         if (state.requestState == RequestState.error) {
           DialogUtils.showMessage(
             context: context,
-            message:state.errorMessage ??tr.error_unexpected,
+            locale: Localizations.localeOf(context),
+            message: state.errorMessage != null
+                ? context.appTr(state.errorMessage!)
+                : tr.error_unexpected,
             title: tr.error,
             postActionName: tr.ok,
           );
@@ -112,15 +116,10 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                             onPressed: () {
                               FocusScope.of(context).unfocus();
                               if (_formKey.currentState!.validate()) {
-                                // context.read<SendCodeViewModel>().sendCode(
-                                //   PhoneUtils.formatPhoneForRequest(
-                                //     phoneController.text,
-                                //   ),
-                                // );
-                                Navigator.pushNamed(
-                                  context,
-                                  PagesRoute.otp,
-                                  arguments: PhoneUtils.formatPhoneForRequest(phoneController.text),
+                                context.read<SendCodeViewModel>().sendCode(
+                                  PhoneUtils.formatPhoneForRequest(
+                                    phoneController.text,
+                                  ),
                                 );
                               }
                             },

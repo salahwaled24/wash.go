@@ -50,7 +50,9 @@ class MyApp extends StatelessWidget {
       builder: (context, child) {
         ScreenSizeService.init(context);
         return Directionality(
-            textDirection:localeProvider.locale==Locale("ar")? TextDirection.ltr:TextDirection.rtl,
+            textDirection: localeProvider.locale.languageCode == 'ar'
+                ? TextDirection.ltr
+                : TextDirection.rtl,
             child: EasyLoading.init()(context, child));
       },
       theme: theme(),

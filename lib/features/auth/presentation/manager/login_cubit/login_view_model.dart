@@ -25,7 +25,6 @@ class LoginViewModel extends Cubit<LoginState> {
 
     switch (result) {
       case Success<LoginResponseModel>():
-        // 1. Persist token
         await SharedPrefHelper.setSecureString(AppConstants.token, result.data.token);
         emit(state.copyWith(requestState: RequestState.loaded, user: result.data));
 

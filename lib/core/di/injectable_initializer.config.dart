@@ -19,14 +19,14 @@ import '../../features/auth/data/data_source/auth_response_remote_data_source.da
 import '../../features/auth/data/repository/auth_repo.dart' as _i355;
 import '../../features/auth/presentation/manager/login_cubit/login_view_model.dart'
     as _i306;
+import '../../features/auth/presentation/manager/register_cubit/register_view_model.dart'
+    as _i112;
 import '../../features/auth/presentation/manager/reset_password_cubit/reset_password_view_model.dart'
     as _i927;
 import '../../features/auth/presentation/manager/send_code_cubit/send_code_view_model.dart'
     as _i281;
 import '../../features/auth/presentation/manager/verify_code_cubit/verify_code_view_model.dart'
     as _i491;
-import '../../features/auth/presentation/manager/register_cubit/register_view_model.dart'
-    as _i123;
 import '../network/api_client.dart' as _i557;
 import '../network/network_factory.dart' as _i785;
 
@@ -51,6 +51,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i281.SendCodeViewModel>(
       () => _i281.SendCodeViewModel(gh<_i355.AuthRepository>()),
     );
+    gh.factory<_i112.RegisterViewModel>(
+      () => _i112.RegisterViewModel(gh<_i355.AuthRepository>()),
+    );
     gh.factory<_i927.ResetPasswordViewModel>(
       () => _i927.ResetPasswordViewModel(gh<_i355.AuthRepository>()),
     );
@@ -59,9 +62,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i306.LoginViewModel>(
       () => _i306.LoginViewModel(gh<_i355.AuthRepository>()),
-    );
-    gh.factory<_i123.RegisterViewModel>(
-      () => _i123.RegisterViewModel(),
     );
     return this;
   }
