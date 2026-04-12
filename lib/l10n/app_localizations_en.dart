@@ -437,6 +437,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteCar => 'Delete Vehicle?';
 
   @override
+  String get editCar => 'Edit car';
+
+  @override
   String get carType => 'Car Type';
 
   @override
@@ -459,4 +462,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vehicles => 'Vehicles';
+
+  @override
+  String get subscribeNow => 'Subscribe Now';
+
+  @override
+  String get orderReview => 'Order Review';
+
+  @override
+  String get orderCompletion => 'Order Completion';
+
+  @override
+  String get error_invalid_otp => 'Invalid OTP';
+
+  @override
+  String get services => 'Services';
+
+  @override
+  String get vat => 'VAT 5%';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get writeYourNotesHere => 'Write your notes here';
+
+  @override
+  String get pleaseLoginFirst => 'Please login first';
+
+  @override
+  String get loadMore => 'Load More';
+
+  @override
+  String get monthlyPackage => 'Monthly Package';
+
+  @override
+  String get wash => 'Wash';
+
+  @override
+  String get numberOfWashesInThePackage => 'number of washes in the package';
+
+  @override
+  String get changeLanguage => 'Change Language';
+
+  @override
+  String get cart => 'Cart';
+
+  @override
+  String get addToCar => 'Add to Cart';
+
+  @override
+  String get deleteOrderConfirmation => 'Are you sure you want to delete this order?';
+
+  @override
+  String get emptyCart => 'Your cart is empty';
 }

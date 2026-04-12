@@ -27,6 +27,8 @@ extension LocalizationHelper on BuildContext {
 
       case 'error_no_internet':
         return localizations.error_no_internet;
+      case 'error_invalid_otp':
+        return localizations.error_invalid_otp;
 
       default:
         return localizations.error_unexpected;

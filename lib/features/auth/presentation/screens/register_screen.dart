@@ -1,20 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:user_wash_go/core/utils/app_theme.dart';
-
 import '../../../../core/common/request_state.dart';
 import '../../../../core/routes/pages_route.dart';
 import '../../../../core/service/localization_service.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/constant_manager.dart';
-import '../../../../core/widget/app_text_form_field.dart';
-import '../../../../core/widget/custom_dialog.dart';
 import '../../../../core/widget/dialog_utils.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../core/service/localization_heleper.dart';
 import '../manager/register_cubit/register_state.dart';
 import '../manager/register_cubit/register_view_model.dart';
 import '../../../../core/function/formate_phone_number.dart';
+import '../widgets/register/register_form_fields.dart';
+import '../widgets/register/register_terms_checkbox.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -83,19 +82,27 @@ class _RegisterScreenState extends State<RegisterScreen> {
       child: Scaffold(
         backgroundColor: AppColors.whiteColor,
         resizeToAvoidBottomInset: true,
+        appBar: AppBar(
+          elevation: 0,
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back_ios),
+            onPressed: () => Navigator.pop(context),
+          ),
+        ),
         body: SafeArea(
           child: Center(
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
-              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
+              padding: const EdgeInsets.symmetric(horizontal: 32),
               child: Directionality(
-                textDirection:localeProvider.locale==Locale("ar")? TextDirection.rtl:TextDirection.ltr,
+                textDirection: localeProvider.locale.languageCode == "ar"
+                    ? TextDirection.rtl
+                    : TextDirection.ltr,
                 child: Form(
                   key: _formKey,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      const SizedBox(height: 24),
                       Center(
                         child: Text(
                           tr.newRegister,
@@ -103,33 +110,30 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         ),
                       ),
                       const SizedBox(height: 48),
-
-                      _LabelAndInput(
+                      LabelAndInput(
                         label: tr.fullName,
                         controller: fullNameController,
-                        validator: (v) => (v == null || v.isEmpty) ? tr.pleaseEnterYourFullName : null,
+                        validator: (v) =>
+                            (v == null || v.isEmpty) ? tr.pleaseEnterYourFullName : null,
                       ),
                       const SizedBox(height: 16),
-
-                      _LabelAndInput(
+                      LabelAndInput(
                         label: tr.email,
                         controller: emailController,
                         keyboardType: TextInputType.emailAddress,
-                        validator: (v) => (v == null || !v.contains('@')) ? tr.pleasEnterYourEmail : null,
+                        validator: (v) =>
+                            (v == null || !v.contains('@')) ? tr.pleasEnterYourEmail : null,
                       ),
                       const SizedBox(height: 16),
-
-                      _LabelAndInput(
-                        label: AppLocalizations.of(context)!.phoneNumber,
+                      LabelAndInput(
+                        label: tr.phoneNumber,
                         controller: phoneController,
                         prefix: "968",
                         keyboardType: TextInputType.phone,
                         validator: (value) => PhoneUtils.validatePhone(value, context),
                       ),
                       const SizedBox(height: 16),
-
-                      _PasswordInputField(controller: passwordController),
-
+                      RegisterPasswordInput(controller: passwordController),
                       const SizedBox(height: 16),
                       FormField<bool>(
                         initialValue: agreeToTerms,
@@ -142,89 +146,23 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           return null;
                         },
                         builder: (FormFieldState<bool> field) {
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  Text(
-                                    tr.agreeToTerms,
-                                    style: TextStyle(
-                                      fontSize: 13,
-                                      color: field.hasError ? Colors.red : AppColors.greyColor,
-                                      fontFamily: AppConstants.textFamily,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  SizedBox(
-                                    width: 24,
-                                    height: 24,
-                                    child: Checkbox(
-                                      value: agreeToTerms,
-                                      onChanged: (val) {
-                                        setState(() {
-                                          agreeToTerms = val ?? false;
-                                        });
-                                        field.didChange(val);
-                                      },
-                                      activeColor: AppColors.primaryColor,
-                                      side: BorderSide(
-                                        color: field.hasError ? Colors.red : AppColors.primaryColor,
-                                        width: 1.5,
-                                      ),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(4),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              if (field.hasError)
-                                Padding(
-                                  padding: const EdgeInsets.only(top: 6, right: 38),
-                                  child: Text(
-                                    field.errorText!,
-                                    style: const TextStyle(
-                                      color: Colors.red,
-                                      fontSize: 12,
-                                    ),
-                                  ),
-                                ),
-                            ],
+                          return RegisterTermsCheckbox(
+                            agreeToTerms: agreeToTerms,
+                            errorText: field.errorText,
+                            onChanged: (val) {
+                              setState(() {
+                                agreeToTerms = val ?? false;
+                              });
+                              field.didChange(val);
+                            },
                           );
                         },
                       ),
                       const SizedBox(height: 32),
                       Center(
-                        child: BlocBuilder<RegisterViewModel, RegisterState>(
-                          builder: (context, state) {
-                            final isLoading = state.requestState == RequestState.loading;
-                            return ElevatedButton(
-                              onPressed: isLoading ? null : _onRegisterPressed,
-                              child: isLoading
-                                  ? const SizedBox(
-                                      width: 24,
-                                      height: 24,
-                                      child: CircularProgressIndicator(
-                                        color: AppColors.whiteColor,
-                                        strokeWidth: 2.5,
-                                      ),
-                                    )
-                                  : Text(
-                                      tr.newRegister,
-                                      style: const TextStyle(
-                                        fontSize: 16,
-                                        color: AppColors.whiteColor,
-                                        fontWeight: FontWeight.w400,
-                                        fontFamily: AppConstants.textFamily,
-                                      ),
-                                    ),
-                            );
-                          },
-                        ),
+                        child: _SubmitButton(onPressed: _onRegisterPressed),
                       ),
-                      const SizedBox(height: 120), // Bottom padding for background vector
+                      const SizedBox(height: 120),
                     ],
                   ),
                 ),
@@ -237,85 +175,40 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 }
 
-class _LabelAndInput extends StatelessWidget {
-  final String label;
-  final TextEditingController controller;
-  final TextInputType? keyboardType;
-  final String? Function(String?)? validator;
-final String? prefix;
-  const _LabelAndInput({
-    required this.label,
-    required this.controller,
-    this.keyboardType,
-    this.prefix,
-    this.validator,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
-        Text(
-          label,
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w400,
-            fontFamily: AppConstants.textFamily,
-            color: AppColors.scanderyColor,
-          ),
-        ),
-        const SizedBox(height: 4),
-        AppTextFormField(
-          keyboardType: keyboardType,
-          prefix: Text(prefix??"",style:  theme().textTheme.bodyMedium!.copyWith(
-            color: AppColors.blackColor,
-            fontWeight: FontWeight.w700,
-          ),),
-          controller: controller,
-          validator: validator,
-        ),
-      ],
-    );
-  }
-}
-
-class _PasswordInputField extends StatelessWidget {
-  final TextEditingController controller;
-
-  const _PasswordInputField({required this.controller});
+class _SubmitButton extends StatelessWidget {
+  final VoidCallback onPressed;
+  const _SubmitButton({required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
     var tr = AppLocalizations.of(context)!;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
-        Text(
-          tr.password,
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w400,
-            fontFamily: AppConstants.textFamily,
-            color: AppColors.scanderyColor,
-          ),
-        ),
-        const SizedBox(height: 4),
-        AppTextFormField(
-          isPassword: true,
-          controller: controller,
-          validator: (value) {
-            if (value == null || value.isEmpty) {
-              return tr.pleaseEnterYourPassword;
-            }
-            if (value.length < 6) {
-              return tr.passwordMustBeAtLeast8Characters;
-            }
-            return null;
-          },
-        ),
-      ],
+    return BlocBuilder<RegisterViewModel, RegisterState>(
+      buildWhen: (previous, current) =>
+          previous.requestState != current.requestState,
+      builder: (context, state) {
+        final isLoading = state.requestState == RequestState.loading;
+        return ElevatedButton(
+          onPressed: isLoading ? null : onPressed,
+          child: isLoading
+              ? const SizedBox(
+                  width: 24,
+                  height: 24,
+                  child: CircularProgressIndicator(
+                    color: AppColors.whiteColor,
+                    strokeWidth: 2.5,
+                  ),
+                )
+              : Text(
+                  tr.newRegister,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    color: AppColors.whiteColor,
+                    fontWeight: FontWeight.w400,
+                    fontFamily: AppConstants.textFamily,
+                  ),
+                ),
+        );
+      },
     );
   }
 }
-

@@ -19,6 +19,8 @@ static const String crossIcon="$iconPath/crossIcon.png";
 static const String userIcon="$iconPath/userIcon.png";
 static const String checkMarkIcon="$iconPath/checkMarkIcon.png";
 static const String customerServiceIcon="$iconPath/customerServiceIcon.png";
+static const String seatIcon="$iconPath/seatIcon.png";
+static const String trolleyIcon="$iconPath/trolley.png";
 }
 
 abstract class AnimationAssets {}

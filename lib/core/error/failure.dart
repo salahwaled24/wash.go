@@ -116,11 +116,12 @@ class BackendErrorMapper {
     if (message.contains('usernotfound')) {
       return 'error_user_not_found';
     }
-
     if (message.contains('unauthorized')) {
       return 'error_unauthorized';
     }
-
+if(message.contains("invalidotp")){
+  return "error_invalid_otp";
+}
     if (message.contains('suspended')) {
       return 'error_account_suspended';
     }

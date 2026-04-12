@@ -947,6 +947,12 @@ abstract class AppLocalizations {
   /// **'Delete Vehicle?'**
   String get deleteCar;
 
+  /// No description provided for @editCar.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit car'**
+  String get editCar;
+
   /// No description provided for @carType.
   ///
   /// In en, this message translates to:
@@ -994,6 +1000,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Vehicles'**
   String get vehicles;
+
+  /// No description provided for @subscribeNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe Now'**
+  String get subscribeNow;
+
+  /// No description provided for @orderReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Review'**
+  String get orderReview;
+
+  /// No description provided for @orderCompletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Completion'**
+  String get orderCompletion;
+
+  /// No description provided for @error_invalid_otp.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid OTP'**
+  String get error_invalid_otp;
+
+  /// No description provided for @services.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get services;
+
+  /// No description provided for @vat.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT 5%'**
+  String get vat;
+
+  /// No description provided for @total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get total;
+
+  /// No description provided for @writeYourNotesHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your notes here'**
+  String get writeYourNotesHere;
+
+  /// No description provided for @pleaseLoginFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Please login first'**
+  String get pleaseLoginFirst;
+
+  /// No description provided for @loadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load More'**
+  String get loadMore;
+
+  /// No description provided for @monthlyPackage.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Package'**
+  String get monthlyPackage;
+
+  /// No description provided for @wash.
+  ///
+  /// In en, this message translates to:
+  /// **'Wash'**
+  String get wash;
+
+  /// No description provided for @numberOfWashesInThePackage.
+  ///
+  /// In en, this message translates to:
+  /// **'number of washes in the package'**
+  String get numberOfWashesInThePackage;
+
+  /// No description provided for @changeLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Language'**
+  String get changeLanguage;
+
+  /// No description provided for @cart.
+  ///
+  /// In en, this message translates to:
+  /// **'Cart'**
+  String get cart;
+
+  /// No description provided for @addToCar.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Cart'**
+  String get addToCar;
+
+  /// No description provided for @deleteOrderConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this order?'**
+  String get deleteOrderConfirmation;
+
+  /// No description provided for @emptyCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cart is empty'**
+  String get emptyCart;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

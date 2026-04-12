@@ -61,14 +61,20 @@ class _ForgetPasswordState extends State<ForgetPassword> {
       },
       child: Scaffold(
         resizeToAvoidBottomInset: true,
+        appBar: AppBar(
+          elevation: 0,
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back_ios),
+            onPressed: () => Navigator.pop(context),
+          ),
+        ),
         body: Padding(
-          padding: const EdgeInsets.all(32),
+          padding: const EdgeInsets.symmetric(horizontal: 32),
           child: SingleChildScrollView(
             child: Form(
               key: _formKey,
               child: Column(
                 children: [
-                  SizedBox(height: MediaQuery.of(context).size.height * 0.1),
                   Text(
                     tr.restartPassword,
                     style: TextStyle(

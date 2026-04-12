@@ -437,6 +437,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deleteCar => 'حذف المركبة؟';
 
   @override
+  String get editCar => 'تعديل المركبة';
+
+  @override
   String get carType => 'نوع السيارة';
 
   @override
@@ -459,4 +462,58 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get vehicles => 'المركبات';
+
+  @override
+  String get subscribeNow => 'اشترك الآن';
+
+  @override
+  String get orderReview => 'مراجعة الطلب';
+
+  @override
+  String get orderCompletion => 'إتمام الطلب';
+
+  @override
+  String get error_invalid_otp => 'رمز التحقق غير صحيح';
+
+  @override
+  String get services => 'الخدمات';
+
+  @override
+  String get vat => 'ضريبة القيمة المضافة 5%';
+
+  @override
+  String get total => 'الإجمالي';
+
+  @override
+  String get writeYourNotesHere => 'أكتب هنا ملاحظاتك';
+
+  @override
+  String get pleaseLoginFirst => 'قم بتسجيل الدخول اولا';
+
+  @override
+  String get loadMore => 'تحميل المزيد';
+
+  @override
+  String get monthlyPackage => 'باقة شهرية';
+
+  @override
+  String get wash => 'غسلة';
+
+  @override
+  String get numberOfWashesInThePackage => 'عدد الغسلات في الباقة';
+
+  @override
+  String get changeLanguage => 'تغيير اللغة';
+
+  @override
+  String get cart => 'العربة';
+
+  @override
+  String get addToCar => 'اضف إلى العربة';
+
+  @override
+  String get deleteOrderConfirmation => 'هل أنت متأكد من حذف هذا الطلب؟';
+
+  @override
+  String get emptyCart => 'عربة التسوق فارغة';
 }

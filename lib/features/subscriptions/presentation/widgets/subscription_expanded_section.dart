@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:user_wash_go/features/layout/data/model/subscription_model.dart';
 import 'package:user_wash_go/l10n/app_localizations.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_spacing.dart';
 import '../../../../core/utils/app_radius.dart';
 import '../../../../core/utils/app_text_style.dart';
 import '../../../../core/service/localization_heleper.dart';
-import '../../domain/entities/subscription_entity.dart';
 import 'subscription_schedule_row.dart';
 
 class SubscriptionExpandedSection extends StatelessWidget {
   final Animation<double> expandAnimation;
-  final SubscriptionEntity subscription;
+  final SubscriptionModel subscription;
   final VoidCallback onScheduleTap;
   final VoidCallback onSaveTap;
 
@@ -41,8 +41,8 @@ class SubscriptionExpandedSection extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppSpacing.s16),
-            if (subscription.schedules.isNotEmpty)
-              ...subscription.schedules.map((e) => SubscriptionScheduleRow(schedule: e)),
+            if (subscription.schedules!.isNotEmpty)
+              ...subscription.schedules!.map((e) => SubscriptionScheduleRow(schedule: e)),
             const SizedBox(height: AppSpacing.s16),
             _buildActionButtons(context),
           ],

@@ -38,21 +38,27 @@ class SubscriptionActions extends StatelessWidget {
           ),
           child: Text(
             primaryBtnText,
-            style: AppTextStyles.inter500_14.copyWith(
+            style: AppTextStyles.inter400_16.copyWith(
               color: AppColors.scanderyColor,
+
             ),
           ),
         ),
         if (secondaryBtnText != null && secondaryBtnAction != null)
-          TextButton(
-            onPressed: secondaryBtnAction,
+          InkWell(
+          onTap: () {
+            if (secondaryBtnAction != null) {
+              secondaryBtnAction!();
+            }
+          },
             child: Text(
-              secondaryBtnText!,
-              style: AppTextStyles.inter500_14.copyWith(
-                color: AppColors.scanderyColor,
+                secondaryBtnText!,
+                style: AppTextStyles.inter400_16.copyWith(
+                  color: AppColors.scanderyColor,
+                ),
               ),
-            ),
           ),
+
       ],
     );
   }

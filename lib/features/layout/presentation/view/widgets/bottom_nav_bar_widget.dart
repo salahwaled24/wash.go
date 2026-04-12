@@ -44,25 +44,26 @@ class BottomNavBarWidget extends StatelessWidget {
                     child: _buildNavItem(
                       context: context,
                       icon: ImageIcon(
-                        const AssetImage(IconAssets.subscribeIcon),
+                        const AssetImage(IconAssets.trolleyIcon),
                         color: currentIndex == 0
                             ? AppColors.scanderyColor
                             : AppColors.primaryColor,
                       ),
-                      label: localizations.subscriptionsTab,
+                      label: localizations.myVehicles,
                       index: 0,
                     ),
                   ),
+
                   Expanded(
                     child: _buildNavItem(
                       context: context,
                       icon: ImageIcon(
-                        const AssetImage(IconAssets.homeIcon),
+                        const AssetImage(IconAssets.subscribeIcon),
                         color: currentIndex == 1
                             ? AppColors.scanderyColor
                             : AppColors.primaryColor,
                       ),
-                      label: localizations.home,
+                      label: localizations.subscriptionsTab,
                       index: 1,
                     ),
                   ),
@@ -70,13 +71,26 @@ class BottomNavBarWidget extends StatelessWidget {
                     child: _buildNavItem(
                       context: context,
                       icon: ImageIcon(
-                        const AssetImage(IconAssets.carWheel),
+                        const AssetImage(IconAssets.homeIcon),
                         color: currentIndex == 2
                             ? AppColors.scanderyColor
                             : AppColors.primaryColor,
                       ),
-                      label: localizations.myVehicles,
+                      label: localizations.home,
                       index: 2,
+                    ),
+                  ),
+                  Expanded(
+                    child: _buildNavItem(
+                      context: context,
+                      icon: ImageIcon(
+                        const AssetImage(IconAssets.carWheel),
+                        color: currentIndex == 3
+                            ? AppColors.scanderyColor
+                            : AppColors.primaryColor,
+                      ),
+                      label: localizations.myVehicles,
+                      index: 3,
                     ),
                   ),
                 ],

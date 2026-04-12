@@ -46,35 +46,40 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.semiWhiteColor,
+      appBar: AppBar(
+        backgroundColor: AppColors.whiteColor,
+        elevation: 0,
+        leading: InkWell(
+          onTap: () => Navigator.pop(context),
+          child: const Icon(
+            Icons.arrow_back_ios,
+            color: AppColors.scanderyColor,
+          ),
+        ),
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            Text(
+              context.l10n.contactUs,
+              style: AppTextStyles.inter400_16.copyWith(
+                color: AppColors.scanderyColor,
+                fontSize: 21,
+              ),
+            ),
+          ],
+        ),
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.s16,
-            vertical: AppSpacing.s4,
+            horizontal: AppSpacing.s40,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  GestureDetector(
-                    onTap: () => Navigator.pop(context),
-                    child: const Icon(
-                      Icons.arrow_back_ios_new,
-                      color: AppColors.scanderyColor,
-                    ),
-                  ),
-                  Text(
-                    context.l10n.contactUs,
-                    style: AppTextStyles.inter400_16.copyWith(
-                      color: AppColors.scanderyColor,
-                      fontSize: 18,
-                    ),
-                  ),
-                ],
+              SizedBox(
+                height: MediaQuery.of(context).size.height * 0.08,
               ),
-              const SizedBox(height: 60),
                Center(
                 child: ImageIcon(AssetImage(IconAssets.customerServiceIcon),
                 size:50,

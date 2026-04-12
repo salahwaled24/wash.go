@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:user_wash_go/l10n/app_localizations.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_spacing.dart';
 import '../../../../core/utils/app_text_style.dart';
@@ -21,36 +22,39 @@ class NotificationsScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.semiWhiteColor,
+      appBar: AppBar(
+        backgroundColor: AppColors.whiteColor,
+        elevation: 0,
+        leading: InkWell(
+          onTap: () => Navigator.pop(context),
+          child: const Icon(
+            Icons.arrow_back_ios,
+            color: AppColors.scanderyColor,
+          ),
+        ),
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            Text(
+              AppLocalizations.of(context)!.notifications,
+              style: AppTextStyles.inter400_16.copyWith(
+                color: AppColors.scanderyColor,
+                fontSize: 21,
+              ),
+            ),
+          ],
+        ),
+      ),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.s16,
-            vertical: AppSpacing.s4,
           ),
           child: Column(
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  GestureDetector(
-                    onTap: () => Navigator.pop(context),
-                    child: const Icon(
-                      Icons.arrow_back_ios_new,
-                      color: AppColors.scanderyColor,
-                      size: 24,
-                    ),
-                  ),
-                  Text(
-                    context.l10n.notifications,
-                    style: AppTextStyles.inter400_16.copyWith(
-                      color: AppColors.scanderyColor,
-                      fontSize: 18,
-                    ),
-                  ),
-                ],
-              ), // Spacing below header
-
-              const SizedBox(height: AppSpacing.s24),
+             const SizedBox(
+                height: AppSpacing.s16
+              ),
               Expanded(
                 child: ListView.builder(
                   physics: const BouncingScrollPhysics(),

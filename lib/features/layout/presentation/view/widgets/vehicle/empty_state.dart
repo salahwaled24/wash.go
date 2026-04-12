@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:user_wash_go/features/layout/presentation/view/widgets/vehicle/custom_add_car_button.dart';
+import '../../../../../../core/routes/pages_route.dart';
 
 import '../../../../../../core/utils/app_assets.dart';
 import '../../../../../../core/utils/app_colors.dart';
@@ -8,7 +9,7 @@ import '../../../../../../core/utils/app_radius.dart';
 import '../../../../../../core/utils/app_spacing.dart';
 import '../../../../../../core/utils/app_text_style.dart';
 import '../../../../../../l10n/app_localizations.dart';
-import '../../../manager/vehicles_cubit/vehicle_view_model.dart';
+import '../../../manager/vehicles_cubit/vehicles_cubit.dart';
 
 class EmptyStateWidget extends StatelessWidget {
   const EmptyStateWidget({super.key});
@@ -32,7 +33,8 @@ class EmptyStateWidget extends StatelessWidget {
           ),
           Expanded(child: const SizedBox(height: AppSpacing.s32)),
           CustomAddCarButton(onPressed: () {
-            context.read<CarsCubit>().showAddCarForm();
+            context.read<VehiclesCubit>().showAddVehicleForm();
+            Navigator.pushNamed(context, PagesRoute.addVehicle);
           }),
           SizedBox(height: size.height * .02),
         ],

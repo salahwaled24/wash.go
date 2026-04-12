@@ -11,40 +11,43 @@ class TermsAndConditionsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.semiWhiteColor,
+      appBar: AppBar(
+        backgroundColor: AppColors.whiteColor,
+        elevation: 0,
+        leading: InkWell(
+          onTap: () => Navigator.pop(context),
+          child: const Icon(
+            Icons.arrow_back_ios,
+            color: AppColors.scanderyColor,
+          ),
+        ),
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            Text(
+              context.l10n.termsAndConditions,
+              style: AppTextStyles.inter400_16.copyWith(
+                color: AppColors.scanderyColor,
+                fontSize: 21,
+              ),
+            ),
+          ],
+        ),
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.s16,
-            vertical: AppSpacing.s4,
+            horizontal: AppSpacing.s24,
           ),
           child: Column(
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  GestureDetector(
-                    onTap: () => Navigator.pop(context),
-                    child: const Icon(
-                      Icons.arrow_back_ios_new,
-                      color: AppColors.scanderyColor,
-                    ),
-                  ),
-                  Text(
-                    context.l10n.termsAndConditions,
-                    style: AppTextStyles.inter400_16.copyWith(
-                      color: AppColors.scanderyColor,
-                      fontSize: 18,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 60),
+              const SizedBox(height: 20),
 
               Text(
                 context.l10n.termsAndConditionsContent,
-                style: AppTextStyles.inter400_14.copyWith(
+                style: AppTextStyles.inter400_16.copyWith(
                   color: AppColors.greyColor,
-                  height: 1.8,
+                  height: 1.5,
                 ),
                 textAlign: TextAlign.end,
               ),

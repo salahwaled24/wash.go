@@ -4,10 +4,11 @@ import '../../../../core/utils/app_spacing.dart';
 import '../../../../core/utils/app_radius.dart';
 import '../../../../core/utils/app_text_style.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../domain/entities/subscription_entity.dart';
+import '../../../layout/data/model/subscription_model.dart';
+import '../../../../core/widget/info_chip_widget.dart';
 
 class SubscriptionInfoRow extends StatelessWidget {
-  final SubscriptionEntity subscription;
+  final SubscriptionModel subscription;
 
   const SubscriptionInfoRow({super.key, required this.subscription});
 
@@ -24,7 +25,7 @@ class SubscriptionInfoRow extends StatelessWidget {
           height: AppSpacing.s4,
         ),
         Text(
-          subscription.description,
+          subscription.displayDescription,
           textAlign: TextAlign.right,
           style: AppTextStyles.inter400_14.copyWith(
             color: AppColors.greyColor,
@@ -35,19 +36,19 @@ class SubscriptionInfoRow extends StatelessWidget {
         ),
         Row(
           children: [
-
-
             const SizedBox(width: AppSpacing.s8),
             Expanded(
-              child: _buildInfoChip(
+              child: InfoChipWidget(
                 label: localizations.remainingWashes(subscription.remainingWashes),
               ),
             ),
             const SizedBox(width: AppSpacing.s8),
             Expanded(
-              child: _buildInfoChip(
+              child: InfoChipWidget(
                 icon: Icons.calendar_month_outlined,
-                label: subscription.dateRange,
+                label: subscription.serviceTime.toString(),
+                iconColor: AppColors.scanderyColor,
+                textColor: AppColors.scanderyColor,
               ),
             ),
           ],
@@ -55,52 +56,4 @@ class SubscriptionInfoRow extends StatelessWidget {
       ],
     );
   }
-
-  Widget _buildInfoChip({
-    IconData? icon,
-    required String label,
-  }) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.s12,
-        vertical: AppSpacing.s8,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.whiteColor,
-        borderRadius: BorderRadius.circular(AppRadius.r20), // pill shape
-        border: Border.all(
-          color: AppColors.whiteColor,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.greyColor.withOpacity(0.2),
-            blurRadius: 6,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            label,
-            textAlign: TextAlign.center,
-            style: AppTextStyles.inter400_12.copyWith(
-              color: AppColors.scanderyColor,
-            ),
-          ),
-          if (icon != null) ...[
-            Expanded(
-                flex: 8,
-                child: const SizedBox(width: AppSpacing.s8)),
-            Icon(
-              icon,
-              size: 16,
-              color: AppColors.scanderyColor,
-            ),
-
-          ],
-        ],
-      ),
-    );
-  }}
+}

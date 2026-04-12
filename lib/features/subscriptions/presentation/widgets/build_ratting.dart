@@ -3,10 +3,10 @@ import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_spacing.dart';
 import '../../../../core/utils/app_radius.dart';
 import '../../../../core/utils/app_text_style.dart';
-import '../../domain/entities/subscription_entity.dart';
+import '../../../layout/data/model/subscription_model.dart';
 
 class BuildRatting extends StatelessWidget {
-  final SubscriptionEntity subscription;
+  final SubscriptionModel subscription;
 
   const BuildRatting({super.key, required this.subscription});
 
@@ -17,11 +17,11 @@ class BuildRatting extends StatelessWidget {
       children: List.generate(
         5,
             (index) => Icon(
-          index < subscription.rating.floor()
+          index < subscription.displayRating.floor()
               ? Icons.star
               : Icons.star_border,
-          color: AppColors.blueColor,
-          size: 16,
+          color: AppColors.primaryColor,
+          size: 20,
         ),
       ),
     );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:user_wash_go/core/utils/app_colors.dart';
 import 'package:user_wash_go/core/utils/constant_manager.dart';
 
 class OnboardingItemWidget extends StatelessWidget {
@@ -15,19 +16,24 @@ class OnboardingItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      fit: StackFit.expand,
-      children: [Image.asset(
-        width: double.infinity,
-          height: double.infinity,
-          imagePath,
-          fit: BoxFit.fill,
+    return Container(
+      height: double.infinity,
+      width: double.infinity,
+      decoration: BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage(imagePath),
+          fit: BoxFit.cover,
+          colorFilter: ColorFilter.mode(
+
+            AppColors.backgroundColor,
+            BlendMode.color,
+          ),
         ),
-        
-        Container(
-          color: Colors.black.withOpacity(0.5),
-        ),
-        SafeArea(
+      ),
+
+      child: Container(
+        color: Colors.black.withOpacity(0.5),
+        child: SafeArea(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: Align(
@@ -36,13 +42,11 @@ class OnboardingItemWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  SizedBox(
-                    height: MediaQuery.of(context).size.height*.16,
-                  ),
+                  SizedBox(height: MediaQuery.of(context).size.height * .16),
                   Text(
                     title,
                     textAlign: TextAlign.center,
-                    style:  TextStyle(
+                    style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.w400,
                       fontFamily: AppConstants.textFamily,
@@ -53,7 +57,7 @@ class OnboardingItemWidget extends StatelessWidget {
                   Text(
                     subtitle,
                     textAlign: TextAlign.center,
-                    style:  TextStyle(
+                    style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w400,
                       fontFamily: AppConstants.textFamily,
@@ -65,7 +69,7 @@ class OnboardingItemWidget extends StatelessWidget {
             ),
           ),
         ),
-      ],
+      ),
     );
   }
 }

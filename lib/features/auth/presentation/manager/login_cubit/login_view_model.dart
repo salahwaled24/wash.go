@@ -7,7 +7,10 @@ import '../../../../../core/common/result.dart';
 import '../../../../../core/error/failure.dart';
 
 import '../../../../../core/service/shared_pref_helper.dart';
+import '../../../../../core/session/session_manager.dart';
+import '../../../../../core/di/injectable_initializer.dart';
 import '../../../../../core/utils/constant_manager.dart';
+import '../../../../profile/presentation/cubit/profile_cubit.dart';
 import '../../../data/model/login_response_model.dart';
 import '../../../data/repository/auth_repo.dart';
 import 'login_state.dart';
@@ -25,7 +28,10 @@ class LoginViewModel extends Cubit<LoginState> {
 
     switch (result) {
       case Success<LoginResponseModel>():
-        await SharedPrefHelper.setSecureString(AppConstants.token, result.data.token);
+        final sessionManager = getIt.get<SessionManager>();
+        final profileCubit = getIt.get<ProfileCubit>();
+        await sessionManager.login(result.data.token);
+        profileCubit.loadProfile(forceRefresh: true);
         emit(state.copyWith(requestState: RequestState.loaded, user: result.data));
 
         break;

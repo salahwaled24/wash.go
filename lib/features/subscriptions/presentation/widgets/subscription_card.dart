@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_spacing.dart';
 import '../../../../core/utils/app_radius.dart';
 import '../../../../core/utils/app_shadows.dart';
 import '../../../../core/utils/app_text_style.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../domain/entities/subscription_entity.dart';
+import '../../../../core/routes/pages_route.dart';
+import '../../../layout/data/model/subscription_model.dart';
 import '../manager/subscriptions_cubit.dart';
 import 'build_ratting.dart';
 import 'schedule_bottom_sheet.dart';
@@ -17,7 +19,7 @@ import '../../../../core/widget/app_success_dialog.dart';
 import '../../../../core/service/localization_heleper.dart';
 
 class SubscriptionCard extends StatefulWidget {
-  final SubscriptionEntity subscription;
+  final SubscriptionModel subscription;
   final VoidCallback onRateTap;
 
   const SubscriptionCard({
@@ -43,7 +45,7 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
         onContinue: (dateTime) {
           Navigator.pop(context);
           SubscriptionsCubit.get(context).scheduleAppointment(
-            widget.subscription.id,
+            widget.subscription.id!,
             dateTime,
           );
           _showSuccessDialog();
@@ -94,7 +96,13 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
                 const SizedBox(height: AppSpacing.s16),
                 SubscriptionActions(
                   primaryBtnText: isPrev ? localizations.renewPackage : context.l10n.scheduleAppointment,
-                  primaryBtnAction: isPrev ? () {} : () => _showScheduleBottomSheet(context),
+                  primaryBtnAction: isPrev ? () {
+                    Navigator.pushNamed(
+                      context,
+                      PagesRoute.packageDetails,
+                      arguments: widget.subscription,
+                    );
+                  } : () => _showScheduleBottomSheet(context),
                   secondaryBtnText: isPrev ? localizations.ratePackage : null,
                   secondaryBtnAction: isPrev ? widget.onRateTap : null,
                 ),
@@ -106,13 +114,34 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
         Positioned(
           top: 0,
           right: AppSpacing.s16,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(AppRadius.r12),
-            child: Image.network(
-              widget.subscription.imageUrl,
-              width: size.width * 0.32,
-              height: size.height * 0.08,
-              fit: BoxFit.cover,
+          child: Container(
+            decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(AppRadius.r12,
+            ),
+                border: Border.all(
+                  color: AppColors.primaryColor,
+                  width: 2,
+                ),),
+
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(AppRadius.r12),
+              child: CachedNetworkImage(
+                imageUrl: widget.subscription.displayImage,
+                width: size.width * 0.32,
+                height: size.height * 0.08,
+                fit: BoxFit.cover,
+                placeholder: (context, url) => Container(
+                  width: size.width * 0.32,
+                  height: size.height * 0.08,
+                  color: AppColors.greyColor.withOpacity(0.2),
+                ),
+                errorWidget: (context, url, error) => Container(
+                  width: size.width * 0.32,
+                  height: size.height * 0.08,
+                  color: AppColors.greyColor.withOpacity(0.2),
+                  child: const Icon(Icons.error),
+                ),
+              ),
             ),
           ),
         ),

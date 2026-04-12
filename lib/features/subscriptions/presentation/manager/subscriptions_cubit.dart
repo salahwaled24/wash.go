@@ -1,114 +1,95 @@
+import 'package:injectable/injectable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../domain/entities/subscription_entity.dart';
+import 'package:user_wash_go/features/subscriptions/presentation/manager/subscriptions_state.dart';
+import '../../../../core/di/injectable_initializer.dart';
+import '../../../../core/session/session_manager.dart';
+import '../../../layout/data/model/subscription_model.dart';
+import '../../../layout/data/repository/subscription_repo.dart';
+import '../../../../core/common/result.dart';
+import '../../../../core/common/request_state.dart';
 
-part 'subscriptions_state.dart';
-
+@lazySingleton
 class SubscriptionsCubit extends Cubit<SubscriptionsState> {
-  SubscriptionsCubit() : super(SubscriptionsInitial()) {
-    _loadData();
-  }
+  final SubscriptionRepository _repository;
+
+  SubscriptionsCubit(this._repository) : super(const SubscriptionsState());
 
   static SubscriptionsCubit get(context) => BlocProvider.of(context);
 
-  List<SubscriptionEntity> _current = [];
-  List<SubscriptionEntity> _previous = [];
-  
-  void _loadData() {
-    // Generate dummy data resembling the Figma mocks
-    _previous = [
-      SubscriptionEntity(
-        id: '1',
-        title: 'باقة الـ غسيل الرهيبة',
-        description: 'وصف للمنتج ووصف تعريفي للباقة وصف للمنتج ووصف تعريفي للباقة',
-        imageUrl: 'https://images.unsplash.com/photo-1552930294-6b595f4c2974?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80',
-        rating: 4.0,
-        dateRange: '1-1-2026',
-        remainingWashes: 4,
-        isPrevious: true,
-      ),
-      SubscriptionEntity(
-        id: '2',
-        title: 'باقة الـ غسيل الرهيبة',
-        description: 'وصف للمنتج ووصف تعريفي للباقة وصف للمنتج ووصف تعريفي للباقة',
-        imageUrl: 'https://images.unsplash.com/photo-1552930294-6b595f4c2974?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80',
-        rating: 4.0,
-        dateRange: '1-1-2026',
-        remainingWashes: 4,
-        isPrevious: true,
-      ),
-    ];
-    
-    _current = [
-      SubscriptionEntity(
-        id: '3',
-        title: 'باقة الـ غسيل الرهيبة',
-        description: 'وصف للمنتج ووصف تعريفي للباقة وصف للمنتج ووصف تعريفي للباقة',
-        imageUrl: 'https://images.unsplash.com/photo-1552930294-6b595f4c2974?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80',
-        rating: 4.0,
-        dateRange: '1-1-2026',
-        remainingWashes: 4,
-        isPrevious: false,
-        nextAppointment: null, // Shows جدولة الموعد
-        schedules: [],
-      ),
-      SubscriptionEntity(
-        id: '4',
-        title: 'باقة الـ غسيل الرهيبة',
-        description: 'وصف للمنتج ووصف تعريفي للباقة وصف للمنتج ووصف تعريفي للباقة',
-        imageUrl: 'https://images.unsplash.com/photo-1552930294-6b595f4c2974?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80',
-        rating: 4.0,
-        dateRange: '1-1-2026  ',
-        remainingWashes: 4,
-        isPrevious: false,
-        nextAppointment: DateTime(2026, 2, 2, 2, 0), // 2-2-2026 2:00 am
-        schedules: [
-          WashScheduleEntity(id: 'w1', washNumber: 1, date: '2-2-2026', time: '2:00 am'),
-          WashScheduleEntity(id: 'w2', washNumber: 2, date: '2-2-2026', time: '2:00 am'),
-          WashScheduleEntity(id: 'w3', washNumber: 3, date: '2-2-2026', time: '2:00 am'),
-          WashScheduleEntity(id: 'w4', washNumber: 4, date: '2-2-2026', time: '2:00 am'),
-        ],
-      ),
-    ];
-    
-    emit(SubscriptionsLoaded(current: _current, previous: _previous));
+  Future<void> initialize() async {
+    if (state.isInitialized) return;
+
+    if (getIt<SessionManager>().isGuest) {
+      emit(state.copyWith(isGuest: true, isInitialized: true));
+      return;
+    }
+
+    emit(state.copyWith(
+      currentState: RequestState.loading,
+      allState: RequestState.loading,
+    ));
+
+    final results = await Future.wait([
+      _repository.getCurrentSubscriptions(),
+      _repository.getSubscriptions(1, 100), // Request a large page for 'all' mapping or typical pagination
+    ]);
+
+    final currentResult = results[0];
+    final allResult = results[1];
+
+    if (isClosed) return;
+    List<SubscriptionModel> currentSubs = [];
+    RequestState newCurrentState = RequestState.error;
+    switch (currentResult) {
+      case Success<List<SubscriptionModel>>(:final data):
+        currentSubs = data.map((e) => e.copyWith(isPrevious: false)).toList();
+        newCurrentState = RequestState.loaded;
+      case Error<List<SubscriptionModel>>():
+        newCurrentState = RequestState.error;
+    }
+    List<SubscriptionModel> allSubs = [];
+    RequestState newAllState = RequestState.error;
+    switch (allResult) {
+      case Success<List<SubscriptionModel>>(:final data):
+        allSubs = data.map((e) => e.copyWith(isPrevious: true)).toList();
+        newAllState = RequestState.loaded;
+      case Error<List<SubscriptionModel>>():
+        newAllState = RequestState.error;
+    }
+
+    emit(state.copyWith(
+      currentSubscriptions: currentSubs,
+      allSubscriptions: allSubs,
+      currentState: newCurrentState,
+      allState: newAllState,
+      isInitialized: true,
+    ));
   }
 
-  void toggleExpand(String id) {
-    if (state is SubscriptionsLoaded) {
-      final currentState = state as SubscriptionsLoaded;
-      final currentList = currentState.current.map((e) {
+  void toggleExpand(int id) {
+    if (state.currentState == RequestState.loaded) {
+      final currentList = state.currentSubscriptions.map((e) {
         if (e.id == id) {
-          e.isExpanded = !e.isExpanded;
+          return e.copyWith(isExpanded: !e.isExpanded);
         }
         return e;
       }).toList();
-      emit(SubscriptionsLoaded(current: currentList, previous: currentState.previous));
+      emit(state.copyWith(currentSubscriptions: currentList));
     }
   }
 
-  void scheduleAppointment(String id, DateTime datetime) {
-    if (state is SubscriptionsLoaded) {
-      final currentState = state as SubscriptionsLoaded;
-      
-      final currentList = currentState.current.map((e) {
+  void scheduleAppointment(int id, DateTime datetime) {
+    if (state.currentState == RequestState.loaded) {
+      final currentList = state.currentSubscriptions.map((e) {
         if (e.id == id) {
-          return SubscriptionEntity(
-            id: e.id,
-            title: e.title,
-            description: e.description,
-            imageUrl: e.imageUrl,
-            rating: e.rating,
-            dateRange: e.dateRange,
-            remainingWashes: e.remainingWashes,
-            isPrevious: e.isPrevious,
+          return e.copyWith(
             nextAppointment: datetime,
             isExpanded: false, // Do not expand anymore
-            schedules: e.schedules,
           );
         }
         return e;
       }).toList();
-      emit(SubscriptionsLoaded(current: currentList, previous: currentState.previous));
+      emit(state.copyWith(currentSubscriptions: currentList));
     }
   }
 }

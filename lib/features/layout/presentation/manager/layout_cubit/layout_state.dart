@@ -3,7 +3,7 @@ part of 'layout_cubit.dart';
 class LayoutState {
   final int currentIndex;
 
-  const LayoutState({this.currentIndex = 1}); // default = Home (center)
+  const LayoutState({this.currentIndex = 2}); // default = Home (center)
 
   LayoutState copyWith({int? currentIndex}) {
     return LayoutState(
