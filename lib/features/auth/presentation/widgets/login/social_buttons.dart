@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../../core/utils/app_colors.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SocialIconButton extends StatelessWidget {
   final IconData icon;
@@ -9,14 +10,14 @@ class SocialIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 44,
-      height: 44,
+      width: 44.w,
+      height: 44.h,
       decoration: const BoxDecoration(
         color: AppColors.blueColor,
         shape: BoxShape.circle,
       ),
       alignment: Alignment.center,
-      child: Icon(icon, color: Colors.white, size: 28),
+      child: Icon(icon, color: Colors.white, size: 28.sp),
     );
   }
 }
@@ -29,8 +30,8 @@ class SocialIconText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 44,
-      height: 44,
+      width: 44.w,
+      height: 44.h,
       decoration: const BoxDecoration(
         color: AppColors.blueColor,
         shape: BoxShape.circle,
@@ -38,9 +39,9 @@ class SocialIconText extends StatelessWidget {
       alignment: Alignment.center,
       child: Text(
         text,
-        style: const TextStyle(
+        style: TextStyle(
           color: Colors.white,
-          fontSize: 26,
+          fontSize: 26.sp,
           fontWeight: FontWeight.bold,
         ),
       ),

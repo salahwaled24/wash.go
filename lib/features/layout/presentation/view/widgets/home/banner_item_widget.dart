@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:user_wash_go/l10n/app_localizations.dart';
 
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../../../core/service/localization_service.dart';
 import '../../../../../../core/utils/app_colors.dart';
 import '../../../../../../core/utils/app_text_style.dart';
@@ -17,7 +19,7 @@ class BannerItemWidget extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.primaryColor,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(20.r),
         image: const DecorationImage(
           image: NetworkImage(
             'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
@@ -29,7 +31,7 @@ class BannerItemWidget extends StatelessWidget {
         children: [
           Container(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(20.r),
               gradient: LinearGradient(
                 colors: [
                   AppColors.blackColor.withOpacity(0.7),
@@ -40,10 +42,11 @@ class BannerItemWidget extends StatelessWidget {
               ),
             ),
           ),
+
           Padding(
-            padding: const EdgeInsets.all(20.0),
+            padding: EdgeInsets.all(20.w),
             child: Align(
-              alignment: localeProvider.locale == Locale("ar")
+              alignment: localeProvider.locale == const Locale("ar")
                   ? Alignment.centerLeft
                   : Alignment.centerRight,
               child: Column(
@@ -56,17 +59,19 @@ class BannerItemWidget extends StatelessWidget {
                       color: AppColors.whiteColor,
                     ),
                   ),
-                  const SizedBox(height:8),
+
+                  SizedBox(height: 8.h),
+
                   ElevatedButton(
                     onPressed: () {},
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primaryColor,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(26),
+                        borderRadius: BorderRadius.circular(26.r),
                       ),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 24,
-                        vertical: 0,
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 24.w,
+                        vertical: 10.h,
                       ),
                     ),
                     child: Text(

@@ -9,6 +9,7 @@ import '../../../../subscriptions/presentation/manager/subscriptions_state.dart'
 import '../../../../subscriptions/presentation/widgets/subscription_card.dart';
 import '../../../../../core/routes/pages_route.dart';
 import '../../../../../core/common/request_state.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SubscriptionsTab extends StatefulWidget {
   const SubscriptionsTab({super.key});
@@ -29,23 +30,23 @@ class _SubscriptionsTabState extends State<SubscriptionsTab> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    var size = MediaQuery.of(context).size;
+
     // Removed BlocProvider. Global instance is provided at Layout level.
     return SafeArea(
       child: Column(
         children: [
-          const SizedBox(height: 16),
+          SizedBox(height: 16.h),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: Container(
-              height: size.height * 0.055,
+              height: 48.h,
               decoration: BoxDecoration(
                 color: AppColors.whiteColor,
-                borderRadius: BorderRadius.circular(27),
+                borderRadius: BorderRadius.circular(27.r),
                 boxShadow: [
                   BoxShadow(
                     color: AppColors.greyColor.withOpacity(0.05),
-                    blurRadius: 10,
+                    blurRadius: 10.r,
                     offset: const Offset(0, 4),
                   ),
                 ],
@@ -66,15 +67,16 @@ class _SubscriptionsTabState extends State<SubscriptionsTab> {
               ),
             ),
           ),
-           SizedBox(height: size.height * 0.06),
+          SizedBox(height: 24.h),
           Expanded(
             child: BlocBuilder<SubscriptionsCubit, SubscriptionsState>(
               buildWhen: (previous, current) {
                 return previous.currentState != current.currentState ||
-                       previous.allState != current.allState ||
-                       previous.currentSubscriptions != current.currentSubscriptions ||
-                       previous.allSubscriptions != current.allSubscriptions ||
-                       previous.isGuest != current.isGuest;
+                    previous.allState != current.allState ||
+                    previous.currentSubscriptions !=
+                        current.currentSubscriptions ||
+                    previous.allSubscriptions != current.allSubscriptions ||
+                    previous.isGuest != current.isGuest;
               },
               builder: (context, state) {
                 if (state.isGuest) {
@@ -83,12 +85,12 @@ class _SubscriptionsTabState extends State<SubscriptionsTab> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          localizations.pleaseLoginFirst, 
+                          localizations.pleaseLoginFirst,
                           style: AppTextStyles.inter600_18.copyWith(
                             color: AppColors.blackColor,
                           ),
                         ),
-                        const SizedBox(height: 16),
+                        SizedBox(height: 16.h),
                         ElevatedButton(
                           onPressed: () {
                             Navigator.pushNamed(context, PagesRoute.signIn);
@@ -99,12 +101,19 @@ class _SubscriptionsTabState extends State<SubscriptionsTab> {
                     ),
                   );
                 }
-                
-                final bool isCurrentTab = _selectedTabIndex == 1;
-                final requestState = isCurrentTab ? state.currentState : state.allState;
 
-                if (requestState == RequestState.loading || !state.isInitialized) {
-                  return const Center(child: CircularProgressIndicator(color: AppColors.scanderyColor));
+                final bool isCurrentTab = _selectedTabIndex == 1;
+                final requestState = isCurrentTab
+                    ? state.currentState
+                    : state.allState;
+
+                if (requestState == RequestState.loading ||
+                    !state.isInitialized) {
+                  return const Center(
+                    child: CircularProgressIndicator(
+                      color: AppColors.scanderyColor,
+                    ),
+                  );
                 }
 
                 if (requestState == RequestState.loaded) {
@@ -113,17 +122,14 @@ class _SubscriptionsTabState extends State<SubscriptionsTab> {
                       : state.allSubscriptions;
 
                   return ListView.builder(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
                     itemCount: subscriptions.length,
                     itemBuilder: (context, index) {
                       return SubscriptionCard(
                         key: ValueKey(subscriptions[index].id),
                         subscription: subscriptions[index],
                         onRateTap: () {
-                          Navigator.pushNamed(
-                            context,
-                            PagesRoute.rating,
-                          );
+                          Navigator.pushNamed(context, PagesRoute.rating);
                         },
                       );
                     },
@@ -150,7 +156,7 @@ class _SubscriptionsTabState extends State<SubscriptionsTab> {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: isSelected ? AppColors.scanderyColor : Colors.transparent,
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(24.r),
           ),
           child: Text(
             title,

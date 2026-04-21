@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_spacing.dart';
 import '../../../../core/utils/app_radius.dart';
@@ -21,17 +23,17 @@ class _ScheduleBottomSheetState extends State<ScheduleBottomSheet> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.only(
-        top: AppSpacing.s24,
-        left: AppSpacing.s24,
-        right: AppSpacing.s24,
-        bottom: AppSpacing.s32,
+      padding: EdgeInsets.only(
+        top: AppSpacing.s24.h,
+        left: AppSpacing.s24.w,
+        right: AppSpacing.s24.w,
+        bottom: AppSpacing.s32.h, // 👈
       ),
-      decoration: const BoxDecoration(
-        color: AppColors.whiteColor,
+      decoration: BoxDecoration(
+        color: const Color.fromARGB(255, 255, 255, 255),
         borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(AppRadius.r32),
-          topRight: Radius.circular(AppRadius.r32),
+          topLeft: Radius.circular(AppRadius.r32.r), // 👈
+          topRight: Radius.circular(AppRadius.r32.r), // 👈
         ),
       ),
       child: Column(
@@ -42,12 +44,14 @@ class _ScheduleBottomSheetState extends State<ScheduleBottomSheet> {
             child: Text(
               context.l10n.dayAndDate,
               style: AppTextStyles.inter500_16.copyWith(
+                // optional:
+                // fontSize: 16.sp,
                 color: AppColors.scanderyColor,
               ),
             ),
           ),
-          const SizedBox(height: AppSpacing.s24),
 
+          SizedBox(height: AppSpacing.s24.h), // 👈
           // Reusable date/time picker
           DateTimePickerWidget(
             onDateTimeChanged: (dateTime) {
@@ -55,17 +59,18 @@ class _ScheduleBottomSheetState extends State<ScheduleBottomSheet> {
             },
           ),
 
-          const SizedBox(height: AppSpacing.s32),
-
+          SizedBox(height: AppSpacing.s32.h), // 👈
           // Continue Button
           ElevatedButton(
             onPressed: () => widget.onContinue(_selectedDateTime),
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.scanderyColor,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(AppRadius.r20),
+                borderRadius: BorderRadius.circular(AppRadius.r20.r), // 👈
               ),
-              padding: const EdgeInsets.symmetric(vertical: AppSpacing.s16),
+              padding: EdgeInsets.symmetric(
+                vertical: AppSpacing.s16.h, // 👈
+              ),
               elevation: 0,
             ),
             child: Text(

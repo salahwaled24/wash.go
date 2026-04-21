@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_spacing.dart';
 import '../../../../core/utils/app_radius.dart';
@@ -8,27 +9,24 @@ import '../../domain/entities/notification_entity.dart';
 class NotificationCard extends StatelessWidget {
   final NotificationEntity notification;
 
-  const NotificationCard({
-    super.key,
-    required this.notification,
-  });
+  const NotificationCard({super.key, required this.notification});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: AppSpacing.s16),
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.s16,
-        vertical: AppSpacing.s16,
+      margin: EdgeInsets.only(bottom: AppSpacing.s16.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacing.s16.w,
+        vertical: AppSpacing.s16.h,
       ),
       decoration: BoxDecoration(
         color: AppColors.whiteColor,
-        borderRadius: BorderRadius.circular(AppRadius.r20),
+        borderRadius: BorderRadius.circular(AppRadius.r20.r),
         boxShadow: [
           BoxShadow(
             color: AppColors.greyColor.withOpacity(0.3),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
+            blurRadius: 12.r,
+            offset: Offset(0, 4.h),
           ),
         ],
       ),
@@ -38,15 +36,18 @@ class NotificationCard extends StatelessWidget {
           Text(
             notification.title,
             style: AppTextStyles.inter400_16.copyWith(
-              color: AppColors.primaryColor,),
+              color: AppColors.primaryColor,
+            ),
             textAlign: TextAlign.end,
           ),
-          const SizedBox(height: AppSpacing.s4),
+
+          SizedBox(height: AppSpacing.s4.h),
+
           Text(
             notification.description,
             style: AppTextStyles.inter400_16.copyWith(
               color: AppColors.primaryColor,
-              fontSize: 14,
+              fontSize: 14.sp,
             ),
             textAlign: TextAlign.end,
             maxLines: 3,

@@ -5,7 +5,7 @@ import '../../../../l10n/app_localizations.dart';
 
 class SubscriptionFooter extends StatelessWidget {
   final bool isPrevious;
-  
+
   const SubscriptionFooter({super.key, required this.isPrevious});
 
   @override
@@ -16,9 +16,7 @@ class SubscriptionFooter extends StatelessWidget {
     return Center(
       child: Text(
         localizations.washesLeftHint,
-        style: AppTextStyles.inter400_16.copyWith(
-          color: AppColors.blueColor,
-        ),
+        style: AppTextStyles.inter400_16.copyWith(color: AppColors.blueColor),
       ),
     );
   }

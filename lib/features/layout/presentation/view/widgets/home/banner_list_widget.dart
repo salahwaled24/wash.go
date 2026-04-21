@@ -1,5 +1,6 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'banner_item_widget.dart';
 
@@ -15,7 +16,6 @@ class _BannerListWidgetState extends State<BannerListWidget> {
 
   @override
   Widget build(BuildContext context) {
-    var size =MediaQuery.of(context).size;
     return Column(
       children: [
         CarouselSlider.builder(
@@ -24,7 +24,7 @@ class _BannerListWidgetState extends State<BannerListWidget> {
             return const BannerItemWidget();
           },
           options: CarouselOptions(
-            height: size.height*.22,
+            height: 0.22.sh,
             viewportFraction: .94,
             enlargeCenterPage: true, // "Production level" look
             autoPlay: true,

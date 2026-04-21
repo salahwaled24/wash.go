@@ -7,6 +7,7 @@ import '../../../../core/utils/app_text_style.dart';
 import '../../../../core/widget/app_text_form_field.dart';
 import '../../../../core/widget/app_success_dialog.dart';
 import '../../../../core/service/localization_heleper.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ContactUsScreen extends StatefulWidget {
   const ContactUsScreen({super.key});
@@ -63,7 +64,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
               context.l10n.contactUs,
               style: AppTextStyles.inter400_16.copyWith(
                 color: AppColors.scanderyColor,
-                fontSize: 21,
+                fontSize: 21.sp,
               ),
             ),
           ],
@@ -71,19 +72,18 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.s40,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s40),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SizedBox(
-                height: MediaQuery.of(context).size.height * 0.08,
+              SizedBox(height: MediaQuery.of(context).size.height * 0.08),
+              Center(
+                child: ImageIcon(
+                  AssetImage(IconAssets.customerServiceIcon),
+                  size: 50.sp,
+                  color: AppColors.primaryColor,
+                ),
               ),
-               Center(
-                child: ImageIcon(AssetImage(IconAssets.customerServiceIcon),
-                size:50,
-                color: AppColors.primaryColor,),),
               const SizedBox(height: AppSpacing.s12),
               Center(
                 child: Text(
@@ -107,7 +107,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                 hintText: context.l10n.messageHint,
                 minLines: 5,
               ),
-              const SizedBox(height: AppSpacing.s24),
+              SizedBox(height: 24.h),
 
               Center(
                 child: ElevatedButton(

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../../core/utils/app_colors.dart';
 import '../../../../../core/utils/constant_manager.dart';
 import '../../../../../l10n/app_localizations.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class RegisterTermsCheckbox extends StatelessWidget {
   final bool agreeToTerms;
@@ -31,25 +31,25 @@ class RegisterTermsCheckbox extends StatelessWidget {
             Text(
               tr.agreeToTerms,
               style: TextStyle(
-                fontSize: 13,
+                fontSize: 13.sp,
                 color: hasError ? Colors.red : AppColors.greyColor,
                 fontFamily: AppConstants.textFamily,
               ),
             ),
             const SizedBox(width: 8),
             SizedBox(
-              width: 24,
-              height: 24,
+              width: 24.w,
+              height: 24.h,
               child: Checkbox(
                 value: agreeToTerms,
                 onChanged: onChanged,
                 activeColor: AppColors.primaryColor,
                 side: BorderSide(
                   color: hasError ? Colors.red : AppColors.primaryColor,
-                  width: 1.5,
+                  width: 1.5.w,
                 ),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(4),
+                  borderRadius: BorderRadius.circular(4.r),
                 ),
               ),
             ),
@@ -60,10 +60,7 @@ class RegisterTermsCheckbox extends StatelessWidget {
             padding: const EdgeInsets.only(top: 6, right: 38),
             child: Text(
               errorText!,
-              style: const TextStyle(
-                color: Colors.red,
-                fontSize: 12,
-              ),
+              style: TextStyle(color: Colors.red, fontSize: 12.sp),
             ),
           ),
       ],

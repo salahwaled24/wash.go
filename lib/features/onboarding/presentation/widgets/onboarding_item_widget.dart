@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:user_wash_go/core/utils/app_colors.dart';
 import 'package:user_wash_go/core/utils/constant_manager.dart';
 
@@ -24,41 +25,42 @@ class OnboardingItemWidget extends StatelessWidget {
           image: AssetImage(imagePath),
           fit: BoxFit.cover,
           colorFilter: ColorFilter.mode(
-
             AppColors.backgroundColor,
             BlendMode.color,
           ),
         ),
       ),
-
       child: Container(
         color: Colors.black.withOpacity(0.5),
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: Align(
               alignment: Alignment.centerRight,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  SizedBox(height: MediaQuery.of(context).size.height * .16),
+                  SizedBox(height: 0.16.sh),
+
                   Text(
                     title,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: 26,
+                      fontSize: 26.sp,
                       fontWeight: FontWeight.w400,
                       fontFamily: AppConstants.textFamily,
                       color: Colors.white,
                     ),
                   ),
-                  const SizedBox(height: 4),
+
+                  SizedBox(height: 4.h),
+
                   Text(
                     subtitle,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: 20,
+                      fontSize: 20.sp,
                       fontWeight: FontWeight.w400,
                       fontFamily: AppConstants.textFamily,
                       color: Colors.white,

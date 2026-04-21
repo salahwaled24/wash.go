@@ -16,7 +16,7 @@ class BuildRatting extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: List.generate(
         5,
-            (index) => Icon(
+        (index) => Icon(
           index < subscription.displayRating.floor()
               ? Icons.star
               : Icons.star_border,

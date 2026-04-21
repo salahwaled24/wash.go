@@ -15,6 +15,7 @@ import '../../../../core/widget/custom_dialog.dart';
 import '../../data/model/profile_model.dart';
 import '../cubit/profile_cubit.dart';
 import '../cubit/profile_state.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -40,7 +41,7 @@ class ProfileScreen extends StatelessWidget {
               AppLocalizations.of(context)!.profile,
               style: AppTextStyles.inter400_16.copyWith(
                 color: AppColors.scanderyColor,
-                fontSize: 21,
+                fontSize: 21.sp,
               ),
             ),
           ],
@@ -52,9 +53,7 @@ class ProfileScreen extends StatelessWidget {
             if (state.requestState == RequestState.loading &&
                 state.profile == null) {
               return const Center(
-                child: CircularProgressIndicator(
-                  color: AppColors.primaryColor,
-                ),
+                child: CircularProgressIndicator(color: AppColors.primaryColor),
               );
             }
 
@@ -74,12 +73,12 @@ class ProfileScreen extends StatelessWidget {
             }
 
             return SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
+              padding: EdgeInsets.symmetric(horizontal: AppSpacing.s16.w),
               child: Column(
                 children: [
-                  const SizedBox(height: 40),
+                  SizedBox(height: 40.h),
                   _ProfileInfo(user: user),
-                  const SizedBox(height: 48),
+                  SizedBox(height: 48.h),
                   _ProfileBody(user: user, state: state),
                 ],
               ),
@@ -90,8 +89,6 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 }
-
-
 
 class _ProfileInfo extends StatelessWidget {
   final ProfileModel user;
@@ -113,14 +110,13 @@ class _ProfileInfo extends StatelessWidget {
           user.fullName ?? '',
           style: AppTextStyles.inter400_16.copyWith(
             color: AppColors.scanderyColor,
-            fontSize: 22,
+            fontSize: 22.sp,
           ),
         ),
       ],
     );
   }
 }
-
 
 class _ProfileBody extends StatefulWidget {
   final ProfileModel user;
@@ -164,8 +160,9 @@ class _ProfileBodyState extends State<_ProfileBody> {
     if (widget.user != oldWidget.user) {
       nameController.text = widget.user.fullName ?? '';
       emailController.text = widget.user.email ?? '';
-      phoneController.text =
-          PhoneUtils.formatPhoneForDisplay(widget.user.phoneNumber);
+      phoneController.text = PhoneUtils.formatPhoneForDisplay(
+        widget.user.phoneNumber,
+      );
     }
   }
 
@@ -185,7 +182,7 @@ class _ProfileBodyState extends State<_ProfileBody> {
     final isUpdating = widget.state.isUpdating;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
+      padding: EdgeInsets.symmetric(horizontal: 24.w),
       child: Column(
         children: [
           if (widget.state.errorMessage != null && !isUpdating) ...[
@@ -193,31 +190,31 @@ class _ProfileBodyState extends State<_ProfileBody> {
               widget.state.errorMessage!,
               style: const TextStyle(color: Colors.red),
             ),
-            const SizedBox(height: AppSpacing.s8),
+            SizedBox(height: AppSpacing.s8.h),
           ],
           AppTextFormField(
             controller: nameController,
             hintText: context.l10n.fullName,
           ),
-          const SizedBox(height: AppSpacing.s16),
+          SizedBox(height: AppSpacing.s16.h),
           AppTextFormField(
             controller: emailController,
             hintText: context.l10n.email,
           ),
-          const SizedBox(height: AppSpacing.s16),
+          SizedBox(height: AppSpacing.s16.h),
           AppTextFormField(
             controller: phoneController,
             hintText: context.l10n.phoneNumber,
-            prefix: const Text(
+            prefix: Text(
               '968',
               style: TextStyle(
                 color: AppColors.blackColor,
-                fontSize: 16,
+                fontSize: 16.sp,
                 fontWeight: FontWeight.bold,
               ),
             ),
           ),
-          const SizedBox(height: AppSpacing.s24),
+          SizedBox(height: AppSpacing.s24.h),
           Row(
             children: [
               Expanded(
@@ -232,7 +229,7 @@ class _ProfileBodyState extends State<_ProfileBody> {
                   ),
                 ),
               ),
-              const SizedBox(width: AppSpacing.s12),
+              SizedBox(width: AppSpacing.s12.w),
               Expanded(
                 child: _ActionButton(
                   text: context.l10n.editProfile,
@@ -241,7 +238,7 @@ class _ProfileBodyState extends State<_ProfileBody> {
                   isLoading: isUpdating,
                   onTap: _hasChanges
                       ? () {
-                    FocusScope.of(context).unfocus();
+                          FocusScope.of(context).unfocus();
                           cubit.updateProfile(
                             fullName: nameController.text.trim(),
                             email: emailController.text.trim(),
@@ -259,7 +256,6 @@ class _ProfileBodyState extends State<_ProfileBody> {
     );
   }
 }
-
 
 class _ActionButton extends StatelessWidget {
   final String text;
@@ -283,8 +279,9 @@ class _ActionButton extends StatelessWidget {
     return ElevatedButton(
       onPressed: isLoading ? null : onTap,
       style: ElevatedButton.styleFrom(
-        backgroundColor:
-            isDisabled ? backgroundColor.withOpacity(0.4) : backgroundColor,
+        backgroundColor: isDisabled
+            ? backgroundColor.withOpacity(0.4)
+            : backgroundColor,
         disabledBackgroundColor: backgroundColor.withOpacity(0.4),
         elevation: 0,
         shape: RoundedRectangleBorder(
@@ -311,4 +308,3 @@ class _ActionButton extends StatelessWidget {
     );
   }
 }
-

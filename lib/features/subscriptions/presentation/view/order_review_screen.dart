@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import 'package:user_wash_go/core/widget/custom_dialog.dart';
 import 'package:user_wash_go/features/layout/presentation/manager/vehicles_cubit/vehicles_cubit.dart';
 import 'package:user_wash_go/core/utils/app_colors.dart';
@@ -7,11 +9,13 @@ import 'package:user_wash_go/core/utils/app_radius.dart';
 import 'package:user_wash_go/core/utils/app_spacing.dart';
 import 'package:user_wash_go/core/utils/app_text_style.dart';
 import 'package:user_wash_go/l10n/app_localizations.dart';
+
 import '../../../../core/routes/pages_route.dart';
 import '../../../../core/widget/info_chip_widget.dart';
 import '../../../../core/manager/cart_cubit/cart_cubit.dart';
 import '../../../../core/manager/cart_cubit/cart_state.dart';
 import '../../../layout/presentation/manager/layout_cubit/layout_cubit.dart';
+
 import '../widgets/date_time_picker_widget.dart';
 import '../widgets/order_review/empty_cart_body.dart';
 import '../widgets/order_review/package_item_row.dart';
@@ -66,115 +70,128 @@ class _OrderReviewScreenState extends State<OrderReviewScreen> {
     return BlocBuilder<CartCubit, CartState>(
       builder: (context, cartState) {
         if (!cartState.hasOrder) {
-          return SafeArea(
-            child: Scaffold(
-              backgroundColor: AppColors.semiWhiteColor,
-              body: const EmptyCartBody(),
-            ),
+          return const Scaffold(
+            backgroundColor: AppColors.semiWhiteColor,
+            body: EmptyCartBody(),
           );
         }
 
         final subscription = cartState.currentOrder!;
 
-        return SafeArea(
-          child: Scaffold(
-            backgroundColor: AppColors.semiWhiteColor,
-            appBar: !widget.fromCart
-                ? AppBar(
-                    backgroundColor: AppColors.whiteColor,
-                    elevation: 0,
-                    leading: InkWell(
-                      onTap: () => Navigator.pop(context),
-                      child: const Icon(
-                        Icons.arrow_back_ios,
-                        color: AppColors.scanderyColor,
-                      ),
+        return Scaffold(
+          backgroundColor: AppColors.semiWhiteColor,
+
+          appBar: !widget.fromCart
+              ? AppBar(
+                  backgroundColor: AppColors.whiteColor,
+                  elevation: 0,
+                  leading: InkWell(
+                    onTap: () => Navigator.pop(context),
+                    child: const Icon(
+                      Icons.arrow_back_ios,
+                      color: AppColors.scanderyColor,
                     ),
-                    title: Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        Text(
-                          localizations.orderReview,
-                          style: AppTextStyles.inter400_16.copyWith(
-                            color: AppColors.scanderyColor,
-                            fontSize: 21,
-                          ),
-                        ),
-                      ],
-                    ),
-                  )
-                : null,
-            body: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  const SizedBox(height: AppSpacing.s20),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  ),
+                  title: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      const InfoChipWidget(
-                        label: "Riyadh , Okaz.3092",
-                        icon: Icons.location_on,
+                      Text(
+                        localizations.orderReview,
+                        style: AppTextStyles.inter400_16.copyWith(
+                          color: AppColors.scanderyColor,
+                          fontSize: 21.sp,
+                        ),
                       ),
-                      _buildSectionTitle(localizations.services),
                     ],
                   ),
-                  const SizedBox(height: AppSpacing.s12),
-                  _buildCardContainer(
-                    child: PackageItemRow(
-                      subscription: subscription,
-                      onDeleteTap: _onDeleteOrderTap,
+                )
+              : null,
+
+          body: SingleChildScrollView(
+            padding: EdgeInsets.symmetric(horizontal: AppSpacing.s16.w),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                SizedBox(height: AppSpacing.s20.h),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const InfoChipWidget(
+                      label: "Riyadh , Okaz.3092",
+                      icon: Icons.location_on,
                     ),
+
+                    _buildSectionTitle(localizations.services),
+                  ],
+                ),
+
+                SizedBox(height: AppSpacing.s12.h),
+
+                _buildCardContainer(
+                  child: PackageItemRow(
+                    subscription: subscription,
+                    onDeleteTap: _onDeleteOrderTap,
                   ),
-                  const SizedBox(height: AppSpacing.s16),
-                  _buildSectionTitle(localizations.vehicles),
-                  const SizedBox(height: AppSpacing.s12),
-                  _buildCardContainer(
-                    child: VehiclesSection(onEditTap: _onEditVehicleTap),
+                ),
+
+                SizedBox(height: AppSpacing.s16.h),
+
+                _buildSectionTitle(localizations.vehicles),
+
+                SizedBox(height: AppSpacing.s12.h),
+
+                _buildCardContainer(
+                  child: VehiclesSection(onEditTap: _onEditVehicleTap),
+                ),
+
+                SizedBox(height: AppSpacing.s20.h),
+
+                _buildSectionTitle(localizations.dayAndDate),
+
+                SizedBox(height: AppSpacing.s12.h),
+
+                _buildCardContainer(
+                  child: DateTimePickerWidget(
+                    onDateTimeChanged: (dateTime) {
+                      setState(() => _selectedDateTime = dateTime);
+                    },
                   ),
-                  const SizedBox(height: AppSpacing.s20),
-                  _buildSectionTitle(localizations.dayAndDate),
-                  const SizedBox(height: AppSpacing.s12),
-                  _buildCardContainer(
-                    child: DateTimePickerWidget(
-                      onDateTimeChanged: (dateTime) {
-                        setState(() => _selectedDateTime = dateTime);
-                      },
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.s24),
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: ElevatedButton(
-                      onPressed: () {
-                        Navigator.pushNamed(
-                          context,
-                          PagesRoute.orderCompletion,
-                          arguments: subscription,
-                        );
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.scanderyColor,
-                        padding: const EdgeInsets.symmetric(
-                          vertical: AppSpacing.s4,
-                          horizontal: AppSpacing.s40,
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(AppRadius.r24),
-                        ),
+                ),
+
+                SizedBox(height: AppSpacing.s24.h),
+
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      Navigator.pushNamed(
+                        context,
+                        PagesRoute.orderCompletion,
+                        arguments: subscription,
+                      );
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.scanderyColor,
+                      padding: EdgeInsets.symmetric(
+                        vertical: AppSpacing.s4.h,
+                        horizontal: AppSpacing.s40.w,
                       ),
-                      child: Text(
-                        localizations.continueButton,
-                        style: AppTextStyles.inter400_16.copyWith(
-                          color: AppColors.whiteColor,
-                        ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(AppRadius.r24.r),
+                      ),
+                    ),
+                    child: Text(
+                      localizations.continueButton,
+                      style: AppTextStyles.inter400_16.copyWith(
+                        color: AppColors.whiteColor,
                       ),
                     ),
                   ),
-                  const SizedBox(height: AppSpacing.s24),
-                ],
-              ),
+                ),
+
+                SizedBox(height: AppSpacing.s24.h),
+              ],
             ),
           ),
         );
@@ -196,10 +213,10 @@ class _OrderReviewScreenState extends State<OrderReviewScreen> {
 
   Widget _buildCardContainer({required Widget child}) {
     return Container(
-      padding: const EdgeInsets.all(AppSpacing.s12),
+      padding: EdgeInsets.all(AppSpacing.s12.w),
       decoration: BoxDecoration(
         color: AppColors.whiteColor,
-        borderRadius: BorderRadius.circular(AppRadius.r8),
+        borderRadius: BorderRadius.circular(AppRadius.r8.r),
       ),
       child: child,
     );

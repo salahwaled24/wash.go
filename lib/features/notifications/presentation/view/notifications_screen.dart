@@ -6,6 +6,7 @@ import '../../../../core/utils/app_text_style.dart';
 import '../../../../core/service/localization_heleper.dart';
 import '../widgets/notification_card.dart';
 import '../../domain/entities/notification_entity.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class NotificationsScreen extends StatelessWidget {
   const NotificationsScreen({super.key});
@@ -39,7 +40,7 @@ class NotificationsScreen extends StatelessWidget {
               AppLocalizations.of(context)!.notifications,
               style: AppTextStyles.inter400_16.copyWith(
                 color: AppColors.scanderyColor,
-                fontSize: 21,
+                fontSize: 21.sp,
               ),
             ),
           ],
@@ -47,14 +48,10 @@ class NotificationsScreen extends StatelessWidget {
       ),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.s16,
-          ),
+          padding: EdgeInsets.symmetric(horizontal: AppSpacing.s16.w),
           child: Column(
             children: [
-             const SizedBox(
-                height: AppSpacing.s16
-              ),
+              SizedBox(height: AppSpacing.s16.h),
               Expanded(
                 child: ListView.builder(
                   physics: const BouncingScrollPhysics(),

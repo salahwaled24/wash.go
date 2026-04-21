@@ -7,6 +7,7 @@ import '../../../../core/utils/app_radius.dart';
 import '../../../../core/utils/app_text_style.dart';
 import '../../../../core/service/localization_heleper.dart';
 import 'subscription_schedule_row.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SubscriptionExpandedSection extends StatelessWidget {
   final Animation<double> expandAnimation;
@@ -37,12 +38,16 @@ class SubscriptionExpandedSection extends StatelessWidget {
             Center(
               child: Text(
                 context.l10n.setWashScheduleTitle,
-                style: AppTextStyles.inter500_16.copyWith(color: AppColors.scanderyColor),
+                style: AppTextStyles.inter500_16.copyWith(
+                  color: AppColors.scanderyColor,
+                ),
               ),
             ),
             const SizedBox(height: AppSpacing.s16),
             if (subscription.schedules!.isNotEmpty)
-              ...subscription.schedules!.map((e) => SubscriptionScheduleRow(schedule: e)),
+              ...subscription.schedules!.map(
+                (e) => SubscriptionScheduleRow(schedule: e),
+              ),
             const SizedBox(height: AppSpacing.s16),
             _buildActionButtons(context),
           ],
@@ -61,10 +66,17 @@ class SubscriptionExpandedSection extends StatelessWidget {
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.blueColor.withOpacity(0.4),
               elevation: 0,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.r20)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AppRadius.r20),
+              ),
               padding: const EdgeInsets.symmetric(vertical: AppSpacing.s12),
             ),
-            child: Text(context.l10n.organizeScheduleButton, style: AppTextStyles.inter500_14.copyWith(color: AppColors.scanderyColor)),
+            child: Text(
+              context.l10n.organizeScheduleButton,
+              style: AppTextStyles.inter500_14.copyWith(
+                color: AppColors.scanderyColor,
+              ),
+            ),
           ),
         ),
         const SizedBox(width: AppSpacing.s12),
@@ -74,10 +86,17 @@ class SubscriptionExpandedSection extends StatelessWidget {
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.scanderyColor,
               elevation: 0,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.r20)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AppRadius.r20),
+              ),
               padding: const EdgeInsets.symmetric(vertical: AppSpacing.s12),
             ),
-            child: Text(AppLocalizations.of(context)!.saveButton, style: AppTextStyles.inter500_14.copyWith(color: AppColors.whiteColor)),
+            child: Text(
+              AppLocalizations.of(context)!.saveButton,
+              style: AppTextStyles.inter500_14.copyWith(
+                color: AppColors.whiteColor,
+              ),
+            ),
           ),
         ),
       ],

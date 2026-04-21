@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:user_wash_go/core/service/shared_pref_helper.dart';
 import 'package:user_wash_go/core/utils/app_colors.dart';
 import 'package:user_wash_go/core/utils/constant_manager.dart';
@@ -18,6 +19,7 @@ class OnboardingPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var tr = AppLocalizations.of(context)!;
+
     return BlocProvider(
       create: (context) => OnboardingCubit(),
       child: Scaffold(
@@ -33,13 +35,13 @@ class OnboardingPage extends StatelessWidget {
           },
           builder: (context, state) {
             final cubit = context.read<OnboardingCubit>();
+
             return Stack(
               children: [
                 PageView(
                   controller: cubit.pageController,
                   onPageChanged: cubit.onPageChanged,
-                  physics: ClampingScrollPhysics(),
-
+                  physics: const ClampingScrollPhysics(),
                   children: [
                     OnboardingItemWidget(
                       imagePath: 'assets/images/onBoarding1.png',
@@ -53,13 +55,13 @@ class OnboardingPage extends StatelessWidget {
                     ),
                   ],
                 ),
+
                 Positioned(
-                  bottom: 50,
-                  left: 24,
-                  right: 24,
+                  bottom: 50.h,
+                  left: 24.w,
+                  right: 24.w,
                   child: Directionality(
                     textDirection: TextDirection.ltr,
-                    // forces Previous to be left, Next right
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -72,7 +74,7 @@ class OnboardingPage extends StatelessWidget {
                                 color: Colors.white,
                                 fontFamily: AppConstants.textFamily,
                                 fontWeight: FontWeight.w400,
-                                fontSize: 20,
+                                fontSize: 20.sp,
                               ),
                             ),
                           )
@@ -83,9 +85,9 @@ class OnboardingPage extends StatelessWidget {
                           onTap: cubit.nextPage,
                           child: Text(
                             tr.next,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: Colors.white,
-                              fontSize: 18,
+                              fontSize: 18.sp,
                             ),
                           ),
                         ),

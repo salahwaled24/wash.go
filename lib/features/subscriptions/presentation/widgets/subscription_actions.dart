@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_spacing.dart';
 import '../../../../core/utils/app_radius.dart';
@@ -29,36 +31,31 @@ class SubscriptionActions extends StatelessWidget {
             backgroundColor: AppColors.blueColor.withOpacity(0.3),
             elevation: 0,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(AppRadius.r12),
+              borderRadius: BorderRadius.circular(AppRadius.r12.r),
             ),
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.s24,
-              vertical: AppSpacing.s8,
+            padding: EdgeInsets.symmetric(
+              horizontal: AppSpacing.s24.w,
+              vertical: AppSpacing.s8.h,
             ),
           ),
           child: Text(
             primaryBtnText,
             style: AppTextStyles.inter400_16.copyWith(
               color: AppColors.scanderyColor,
-
             ),
           ),
         ),
+
         if (secondaryBtnText != null && secondaryBtnAction != null)
           InkWell(
-          onTap: () {
-            if (secondaryBtnAction != null) {
-              secondaryBtnAction!();
-            }
-          },
+            onTap: secondaryBtnAction,
             child: Text(
-                secondaryBtnText!,
-                style: AppTextStyles.inter400_16.copyWith(
-                  color: AppColors.scanderyColor,
-                ),
+              secondaryBtnText!,
+              style: AppTextStyles.inter400_16.copyWith(
+                color: AppColors.scanderyColor,
               ),
+            ),
           ),
-
       ],
     );
   }

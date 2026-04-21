@@ -18,28 +18,27 @@ class SubscriptionInfoRow extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        Text(localizations.awesomeWashPackage, style: AppTextStyles.inter400_16.copyWith(
-          color: AppColors.scanderyColor,
-        ),),
-        const SizedBox(
-          height: AppSpacing.s4,
+        Text(
+          localizations.awesomeWashPackage,
+          style: AppTextStyles.inter400_16.copyWith(
+            color: AppColors.scanderyColor,
+          ),
         ),
+        const SizedBox(height: AppSpacing.s4),
         Text(
           subscription.displayDescription,
           textAlign: TextAlign.right,
-          style: AppTextStyles.inter400_14.copyWith(
-            color: AppColors.greyColor,
-          ),
+          style: AppTextStyles.inter400_14.copyWith(color: AppColors.greyColor),
         ),
-        SizedBox(
-          height: AppSpacing.s12,
-        ),
+        SizedBox(height: AppSpacing.s12),
         Row(
           children: [
             const SizedBox(width: AppSpacing.s8),
             Expanded(
               child: InfoChipWidget(
-                label: localizations.remainingWashes(subscription.remainingWashes),
+                label: localizations.remainingWashes(
+                  subscription.remainingWashes,
+                ),
               ),
             ),
             const SizedBox(width: AppSpacing.s8),

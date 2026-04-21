@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:user_wash_go/core/utils/app_assets.dart';
 import 'package:user_wash_go/core/utils/app_colors.dart';
 import 'package:user_wash_go/core/utils/app_radius.dart';
@@ -35,102 +36,99 @@ class PackageDetailsScreen extends StatelessWidget {
           ),
           onPressed: () => Navigator.pop(context),
         ),
-        title: Image.asset(ImageAssets.washLogo, height: 25),
+        title: Image.asset(ImageAssets.washLogo, height: 25.h),
         centerTitle: true,
       ),
+
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.s16),
+        padding: EdgeInsets.all(AppSpacing.s16.w),
         child: Container(
           decoration: BoxDecoration(
             color: AppColors.whiteColor,
-            borderRadius: BorderRadius.circular(AppRadius.r16),
+            borderRadius: BorderRadius.circular(AppRadius.r16.r),
             boxShadow: [
               BoxShadow(
                 color: AppColors.greyColor.withOpacity(0.1),
-                blurRadius: 4,
-                offset: const Offset(0, 4),
+                blurRadius: 4.r,
+                offset: Offset(0, 4.h),
               ),
             ],
           ),
+
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // IMAGE
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: const BorderRadius.only(
-                    topLeft: Radius.circular(AppRadius.r16),
-                    topRight: Radius.circular(AppRadius.r16),
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(AppRadius.r16.r),
+                    topRight: Radius.circular(AppRadius.r16.r),
                   ),
                   border: Border(
-                    top: BorderSide(
-                      color: AppColors.primaryColor,
-                      width: 2,
-                    ),
-                    left: BorderSide(
-                      color: AppColors.primaryColor,
-                      width: 2,
-                    ),
+                    top: BorderSide(color: AppColors.primaryColor, width: 2.w),
+                    left: BorderSide(color: AppColors.primaryColor, width: 2.w),
                     right: BorderSide(
                       color: AppColors.primaryColor,
-                      width: 2,
-                    )
+                      width: 2.w,
+                    ),
                   ),
                 ),
                 child: ClipRRect(
-                  borderRadius: const BorderRadius.only(
-                    topLeft: Radius.circular(AppRadius.r16),
-                    topRight: Radius.circular(AppRadius.r16),
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(AppRadius.r16.r),
+                    topRight: Radius.circular(AppRadius.r16.r),
                   ),
                   child: CachedNetworkImage(
                     imageUrl: subscription.displayImage,
                     height: size.height * 0.23,
                     width: double.infinity,
                     fit: BoxFit.cover,
-
                     errorWidget: (context, url, error) => Container(
-                      height: size.height * 0.25,
+                      height: size.height * 0.23,
                       color: AppColors.greyColor.withOpacity(0.2),
                       child: const Icon(Icons.error),
                     ),
                   ),
                 ),
               ),
+
+              // CONTENT
               Padding(
-                padding: const EdgeInsets.all(AppSpacing.s16),
+                padding: EdgeInsets.all(AppSpacing.s16.w),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
                       subscription.displayTitle,
                       textAlign: TextAlign.end,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w400,
+                      style: AppTextStyles.inter400_16.copyWith(
                         color: AppColors.scanderyColor,
                       ),
                     ),
-                    const SizedBox(height: AppSpacing.s8),
+
+                    SizedBox(height: AppSpacing.s8.h),
+
                     Text(
                       subscription.displayDescription,
                       textAlign: TextAlign.end,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w400,
+                      style: AppTextStyles.inter400_14.copyWith(
                         color: AppColors.greyColor,
                       ),
                     ),
-                    const SizedBox(height: AppSpacing.s24),
+
+                    SizedBox(height: AppSpacing.s24.h),
+
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
                           '${localizations.price} ${subscription.displayPrice}',
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w400,
+                          style: AppTextStyles.inter400_16.copyWith(
                             color: AppColors.scanderyColor,
                           ),
                         ),
+
                         Row(
                           children: List.generate(5, (index) {
                             return Icon(
@@ -138,25 +136,28 @@ class PackageDetailsScreen extends StatelessWidget {
                                   ? Icons.star
                                   : Icons.star_border,
                               color: AppColors.primaryColor,
-                              size: 20,
+                              size: 20.sp,
                             );
                           }),
                         ),
                       ],
                     ),
-                    const SizedBox(height: AppSpacing.s24),
+
+                    SizedBox(height: AppSpacing.s24.h),
+
+                    // PACKAGE INFO
                     Row(
                       children: [
                         Expanded(
                           flex: 3,
                           child: Container(
-                            padding: const EdgeInsets.symmetric(vertical: 6),
+                            padding: EdgeInsets.symmetric(vertical: 6.h),
                             decoration: BoxDecoration(
                               color: AppColors.whiteColor,
-                              borderRadius: BorderRadius.circular(24),
+                              borderRadius: BorderRadius.circular(24.r),
                               border: Border.all(
                                 color: AppColors.primaryColor,
-                                width: 1,
+                                width: 1.w,
                               ),
                             ),
                             child: Row(
@@ -168,43 +169,48 @@ class PackageDetailsScreen extends StatelessWidget {
                                     color: AppColors.scanderyColor,
                                   ),
                                 ),
-                                const SizedBox(width: 8),
-                                const Icon(
+
+                                SizedBox(width: 8.w),
+
+                                Icon(
                                   Icons.calendar_month_outlined,
-                                  size: 16,
+                                  size: 16.sp,
                                   color: AppColors.primaryColor,
                                 ),
                               ],
                             ),
                           ),
                         ),
-                        const SizedBox(width: 2),
+
+                        SizedBox(width: 2.w),
+
                         Expanded(
                           flex: 6,
                           child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              vertical: 6,
-                              horizontal: 2,
+                            padding: EdgeInsets.symmetric(
+                              vertical: 6.h,
+                              horizontal: 2.w,
                             ),
                             decoration: BoxDecoration(
                               color: AppColors.whiteColor,
-                              borderRadius: BorderRadius.circular(24),
+                              borderRadius: BorderRadius.circular(24.r),
                               border: Border.all(
                                 color: AppColors.primaryColor,
-                                width: 1,
+                                width: 1.w,
                               ),
                             ),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text(
-                                  '${subscription.remainingWashes}  ${localizations.wash}',
-                                  textDirection: TextDirection.rtl,
+                                  '${subscription.remainingWashes} ${localizations.wash}',
                                   style: AppTextStyles.inter400_12.copyWith(
                                     color: AppColors.blueColor,
                                   ),
                                 ),
-                                const SizedBox(width: 4),
+
+                                SizedBox(width: 4.w),
+
                                 Text(
                                   localizations.numberOfWashesInThePackage,
                                   style: AppTextStyles.inter400_12.copyWith(
@@ -212,7 +218,8 @@ class PackageDetailsScreen extends StatelessWidget {
                                   ),
                                 ),
 
-                                const SizedBox(width: 4),
+                                SizedBox(width: 4.w),
+
                                 Image.asset(IconAssets.seatIcon),
                               ],
                             ),
@@ -220,7 +227,10 @@ class PackageDetailsScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: AppSpacing.s20),
+
+                    SizedBox(height: AppSpacing.s20.h),
+
+                    // BUTTON
                     Align(
                       alignment: Alignment.center,
                       child: ElevatedButton(
@@ -229,23 +239,26 @@ class PackageDetailsScreen extends StatelessWidget {
                             Navigator.pushNamed(context, PagesRoute.signIn);
                             return;
                           }
-                          context.read<CartCubit>().addToCart(subscription, context);
+                          context.read<CartCubit>().addToCart(
+                            subscription,
+                            context,
+                          );
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.scanderyColor,
-                          padding: const EdgeInsets.symmetric(
-                            vertical: AppSpacing.s4,
-                            horizontal: AppSpacing.s40,
+                          padding: EdgeInsets.symmetric(
+                            vertical: AppSpacing.s4.h,
+                            horizontal: AppSpacing.s40.w,
                           ),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(AppRadius.r24),
+                            borderRadius: BorderRadius.circular(
+                              AppRadius.r24.r,
+                            ),
                           ),
                         ),
                         child: Text(
                           localizations.subscribeNow,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w400,
+                          style: AppTextStyles.inter400_16.copyWith(
                             color: AppColors.whiteColor,
                           ),
                         ),

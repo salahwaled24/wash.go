@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:user_wash_go/core/widget/app_text_form_field.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_spacing.dart';
@@ -37,32 +38,37 @@ class _RatingScreenState extends State<RatingScreen> {
     return Scaffold(
       backgroundColor: AppColors.whiteColor,
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.s24),
+        padding: EdgeInsets.all(AppSpacing.s24.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            const SizedBox(height: AppSpacing.s12),
+            SizedBox(height: AppSpacing.s12.h),
+
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 GestureDetector(
                   onTap: () => Navigator.pop(context),
-                  child: Icon(
+                  child: const Icon(
                     Icons.arrow_back_ios_new,
                     color: AppColors.scanderyColor,
                   ),
                 ),
-                const SizedBox(width: AppSpacing.s8),
+
+                SizedBox(width: AppSpacing.s8.w),
+
                 Text(
                   context.l10n.rating,
                   style: AppTextStyles.inter400_16.copyWith(
                     color: AppColors.scanderyColor,
-                    fontSize: 18,
+                    fontSize: 18.sp,
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 80),
+
+            SizedBox(height: 80.h),
+
             Center(
               child: Text(
                 context.l10n.shareExperience,
@@ -72,7 +78,9 @@ class _RatingScreenState extends State<RatingScreen> {
                 textAlign: TextAlign.center,
               ),
             ),
-            const SizedBox(height: AppSpacing.s4),
+
+            SizedBox(height: AppSpacing.s4.h),
+
             Center(
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -88,30 +96,46 @@ class _RatingScreenState extends State<RatingScreen> {
                     icon: Icon(
                       index < _rating ? Icons.star : Icons.star_border,
                       color: AppColors.orangeColor,
-                      size: 30,
+                      size: 30.sp,
                     ),
                   );
                 }),
               ),
             ),
-            const SizedBox(height: AppSpacing.s32),
+
+            SizedBox(height: AppSpacing.s32.h),
+
             Text(
               context.l10n.writeCommentHint,
               style: AppTextStyles.inter400_16.copyWith(
                 color: AppColors.scanderyColor,
               ),
             ),
-            const SizedBox(height: AppSpacing.s12),
+
+            SizedBox(height: AppSpacing.s12.h),
+
             AppTextFormField(minLines: 5),
-            const SizedBox(height: AppSpacing.s12),
+
+            SizedBox(height: AppSpacing.s12.h),
+
             Align(
               alignment: Alignment.centerRight,
               child: ElevatedButton(
                 onPressed: _showSuccessDialog,
+                style: ElevatedButton.styleFrom(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 20.w,
+                    vertical: 10.h,
+                  ),
+                  backgroundColor: Color(0xff80A3E0),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppRadius.r16.r),
+                  ),
+                ),
                 child: Text(
                   context.l10n.submitButton,
                   style: AppTextStyles.inter400_16.copyWith(
-                    color: AppColors.whiteColor,
+                    color: const Color.fromARGB(255, 255, 255, 255),
                   ),
                 ),
               ),

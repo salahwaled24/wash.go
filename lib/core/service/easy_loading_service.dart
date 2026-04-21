@@ -3,7 +3,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 import '../utils/app_colors.dart';
 
- class ConfigLoading {
+class ConfigLoading {
   void showLoading() {
     EasyLoading.instance
       ..displayDuration = const Duration(milliseconds: 2000)

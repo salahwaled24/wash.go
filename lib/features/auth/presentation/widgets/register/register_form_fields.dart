@@ -5,6 +5,7 @@ import '../../../../../core/utils/app_theme.dart';
 import '../../../../../core/utils/constant_manager.dart';
 import '../../../../../core/widget/app_text_form_field.dart';
 import '../../../../../l10n/app_localizations.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LabelAndInput extends StatelessWidget {
   final String label;
@@ -29,23 +30,23 @@ class LabelAndInput extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(
-            fontSize: 16,
+          style: TextStyle(
+            fontSize: 16.sp,
             fontWeight: FontWeight.w400,
             fontFamily: AppConstants.textFamily,
             color: AppColors.scanderyColor,
           ),
         ),
-        const SizedBox(height: 4),
+        SizedBox(height: 4.h),
         AppTextFormField(
           keyboardType: keyboardType,
           prefix: prefix != null && prefix!.isNotEmpty
               ? Text(
                   prefix!,
                   style: theme().textTheme.bodyMedium!.copyWith(
-                        color: AppColors.blackColor,
-                        fontWeight: FontWeight.w700,
-                      ),
+                    color: AppColors.blackColor,
+                    fontWeight: FontWeight.w700,
+                  ),
                 )
               : null,
           controller: controller,
@@ -69,14 +70,14 @@ class RegisterPasswordInput extends StatelessWidget {
       children: [
         Text(
           tr.password,
-          style: const TextStyle(
-            fontSize: 16,
+          style: TextStyle(
+            fontSize: 16.sp,
             fontWeight: FontWeight.w400,
             fontFamily: AppConstants.textFamily,
             color: AppColors.scanderyColor,
           ),
         ),
-        const SizedBox(height: 4),
+        SizedBox(height: 4.h),
         AppTextFormField(
           isPassword: true,
           controller: controller,

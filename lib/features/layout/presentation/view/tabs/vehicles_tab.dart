@@ -15,6 +15,7 @@ import '../../manager/vehicles_cubit/vehicles_state.dart';
 import '../widgets/vehicle/car_list.dart';
 import '../widgets/vehicle/empty_state.dart';
 import '../widgets/vehicle/add_car_form.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class VehiclesTab extends StatelessWidget {
   const VehiclesTab({super.key});
@@ -22,6 +23,7 @@ class VehiclesTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isGuest = getIt.get<SessionManager>().isGuest;
+
     if (isGuest) {
       return Center(
         child: Column(
@@ -33,7 +35,7 @@ class VehiclesTab extends StatelessWidget {
                 color: AppColors.blackColor,
               ),
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: 16.h),
             ElevatedButton(
               onPressed: () {
                 Navigator.pushNamed(context, PagesRoute.signIn);
@@ -44,29 +46,32 @@ class VehiclesTab extends StatelessWidget {
         ),
       );
     }
-    
-    // Removed BlocProvider. Global instance provided at Layout level.
-    // fetchInitialVehicles is called in LayoutScreen initState.
+
     return BlocListener<VehiclesCubit, VehiclesState>(
       listenWhen: (previous, current) =>
           previous.errorMessage != current.errorMessage ||
           previous.successMessage != current.successMessage,
       listener: (context, state) {
         if (state.errorMessage != null) {
-           ScaffoldMessenger.of(context).showSnackBar(
-             SnackBar(content: Text(state.errorMessage!), backgroundColor: Colors.red),
-           );
-           context.read<VehiclesCubit>().clearMessages();
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(state.errorMessage!),
+              backgroundColor: Colors.red,
+            ),
+          );
+          context.read<VehiclesCubit>().clearMessages();
         }
+
         if (state.successMessage != null) {
           final l10n = AppLocalizations.of(context)!;
-           String msg = state.successMessage!;
-           if (msg == 'addedSuccessfully') msg = l10n.savedSuccessfully;
-           if (msg == 'updatedSuccessfully') msg = l10n.savedSuccessfully;
-           if (msg == 'deletedSuccessfully') msg = l10n.savedSuccessfully; 
-           
-           showAppSuccessDialog(context, message: msg);
-           context.read<VehiclesCubit>().clearMessages();
+
+          String msg = state.successMessage!;
+          if (msg == 'addedSuccessfully') msg = l10n.savedSuccessfully;
+          if (msg == 'updatedSuccessfully') msg = l10n.savedSuccessfully;
+          if (msg == 'deletedSuccessfully') msg = l10n.savedSuccessfully;
+
+          showAppSuccessDialog(context, message: msg);
+          context.read<VehiclesCubit>().clearMessages();
         }
       },
       child: BlocBuilder<VehiclesCubit, VehiclesState>(
@@ -76,14 +81,12 @@ class VehiclesTab extends StatelessWidget {
             previous.isAddingCar != current.isAddingCar,
         builder: (context, state) {
           if (state.status == RequestState.loading && state.vehicles.isEmpty) {
-            return const Center(child: CircularProgressIndicator());
+            return Center(child: CircularProgressIndicator(strokeWidth: 2.w));
           }
 
           if (state.status == RequestState.error && state.vehicles.isEmpty) {
             return Center(child: Text(state.errorMessage ?? "Error occurred"));
           }
-
-
 
           if (state.vehicles.isEmpty) {
             return const EmptyStateWidget();
@@ -94,8 +97,8 @@ class VehiclesTab extends StatelessWidget {
             children: [
               Padding(
                 padding: EdgeInsets.symmetric(
-                  horizontal: AppSpacing.s20,
-                  vertical: AppSpacing.s12,
+                  horizontal: AppSpacing.s20.w,
+                  vertical: AppSpacing.s12.h,
                 ),
                 child: Text(
                   AppLocalizations.of(context)!.vehicles,
@@ -106,15 +109,16 @@ class VehiclesTab extends StatelessWidget {
               ),
               Expanded(child: CarListWidget(cars: state.vehicles)),
               Padding(
-                padding: const EdgeInsets.all(20),
+                padding: EdgeInsets.all(20.w),
                 child: ElevatedButton.icon(
                   onPressed: () {
                     context.read<VehiclesCubit>().showAddVehicleForm();
                     Navigator.pushNamed(context, PagesRoute.addVehicle);
                   },
-                  icon: const Icon(
+                  icon: Icon(
                     Icons.directions_car,
                     color: AppColors.scanderyColor,
+                    size: 20.sp,
                   ),
                   label: Text(
                     AppLocalizations.of(context)!.addCar,
@@ -124,12 +128,12 @@ class VehiclesTab extends StatelessWidget {
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.blueColor,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 32,
-                      vertical: 12,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 32.w,
+                      vertical: 12.h,
                     ),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(32),
+                      borderRadius: BorderRadius.circular(32.r),
                     ),
                   ),
                 ),

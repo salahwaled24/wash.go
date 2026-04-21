@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:user_wash_go/core/utils/app_colors.dart';
 import 'package:user_wash_go/core/utils/app_radius.dart';
 import 'package:user_wash_go/core/utils/app_spacing.dart';
 import 'package:user_wash_go/core/utils/app_text_style.dart';
 import 'package:user_wash_go/l10n/app_localizations.dart';
 import 'package:user_wash_go/features/layout/data/model/subscription_model.dart';
+
 import '../../../../core/routes/pages_route.dart';
 import '../../../../core/widget/app_text_form_field.dart';
 import '../../../../core/widget/info_chip_widget.dart';
@@ -17,36 +19,40 @@ class OrderCompletionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
+
     return SafeArea(
       child: Scaffold(
         backgroundColor: AppColors.semiWhiteColor,
-        appBar:   AppBar(
-            backgroundColor: AppColors.whiteColor,
-            elevation: 0,
-            leading: InkWell(
-              onTap: () => Navigator.pop(context),
-              child: const Icon(
-                Icons.arrow_back_ios,
-                color: AppColors.scanderyColor,
-              ),
-            ),
-            title: Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                Text(
-                  localizations.orderCompletion,
-                  style: AppTextStyles.inter400_16.copyWith(
-                    color: AppColors.scanderyColor,
-                    fontSize: 21,
-                  ),
-                ),
-              ],
+
+        appBar: AppBar(
+          backgroundColor: AppColors.whiteColor,
+          elevation: 0,
+          leading: InkWell(
+            onTap: () => Navigator.pop(context),
+            child: const Icon(
+              Icons.arrow_back_ios,
+              color: AppColors.scanderyColor,
             ),
           ),
+          title: Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Text(
+                localizations.orderCompletion,
+                style: AppTextStyles.inter400_16.copyWith(
+                  color: AppColors.scanderyColor,
+                  fontSize: 21.sp,
+                ),
+              ),
+            ],
+          ),
+        ),
+
         body: SingleChildScrollView(
-          padding: const EdgeInsets.all(AppSpacing.s16),
+          padding: EdgeInsets.all(AppSpacing.s16.w),
           child: Column(
             children: [
+              /// TOP INFO
               Row(
                 children: [
                   const Expanded(
@@ -55,7 +61,9 @@ class OrderCompletionScreen extends StatelessWidget {
                       icon: Icons.location_on,
                     ),
                   ),
-                  const SizedBox(width: AppSpacing.s12),
+
+                  SizedBox(width: AppSpacing.s12.w),
+
                   const Expanded(
                     child: InfoChipWidget(
                       label: "1 sep - 12pm",
@@ -64,18 +72,23 @@ class OrderCompletionScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: AppSpacing.s24),
+
+              SizedBox(height: AppSpacing.s24.h),
+
+              /// INVOICE CARD
               Directionality(
                 textDirection: TextDirection.rtl,
                 child: Container(
-                  padding: const EdgeInsets.all(AppSpacing.s16),
+                  padding: EdgeInsets.all(AppSpacing.s16.w),
                   decoration: BoxDecoration(
                     color: AppColors.whiteColor,
-                    borderRadius: BorderRadius.circular(AppRadius.r8),
+                    borderRadius: BorderRadius.circular(AppRadius.r8.r),
                   ),
+
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      /// HEADER
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -83,53 +96,58 @@ class OrderCompletionScreen extends StatelessWidget {
                             flex: 2,
                             child: Text(
                               localizations.services,
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w400,
+                              style: TextStyle(
+                                fontSize: 16.sp,
                                 color: AppColors.scanderyColor,
                               ),
                             ),
                           ),
+
                           Expanded(
                             flex: 2,
                             child: Text(
                               localizations.vehicles,
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w400,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 16.sp,
                                 color: AppColors.scanderyColor,
                               ),
-                              textAlign: TextAlign.center,
                             ),
                           ),
+
                           Expanded(
                             flex: 1,
                             child: Text(
                               localizations.price,
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w400,
+                              textAlign: TextAlign.end,
+                              style: TextStyle(
+                                fontSize: 16.sp,
                                 color: AppColors.scanderyColor,
                               ),
-                              textAlign: TextAlign.end,
                             ),
                           ),
                         ],
                       ),
-                      const SizedBox(height: AppSpacing.s16),
+
+                      SizedBox(height: AppSpacing.s16.h),
+
                       _buildInvoiceItem(
                         subscription.displayTitle,
-                        "ك ن ر - 333", // Simplified for now
+                        "ك ن ر - 333",
                         subscription.displayPrice.toString(),
                       ),
-                      const SizedBox(height: AppSpacing.s16),
+
+                      SizedBox(height: AppSpacing.s16.h),
+
                       Divider(
                         color: AppColors.primaryColor,
-                        thickness: 2,
-
-                        height: 2,
+                        thickness: 2.w,
+                        height: 2.h,
                       ),
-                      const SizedBox(height: AppSpacing.s16),
+
+                      SizedBox(height: AppSpacing.s16.h),
+
+                      /// TOTAL
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -138,43 +156,22 @@ class OrderCompletionScreen extends StatelessWidget {
                             children: [
                               Text(
                                 localizations.total,
-                                style: const TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w400,
-                                  color: AppColors.scanderyColor,
-                                ),
+                                style: TextStyle(fontSize: 14.sp),
                               ),
+                              SizedBox(height: 8.h),
                               Text(
                                 localizations.vat,
-                                style: const TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w400,
-                                  color: AppColors.scanderyColor,
-                                ),
+                                style: TextStyle(fontSize: 14.sp),
                               ),
                             ],
                           ),
-                          const SizedBox(width: 32),
-                          const Column(
+
+                          Column(
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
-                              Text(
-                                "15",
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w400,
-                                  color: AppColors.scanderyColor,
-                                ),
-                              ),
-                              SizedBox(height: 8),
-                              Text(
-                                "15",
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w400,
-                                  color: AppColors.scanderyColor,
-                                ),
-                              ),
+                              Text("15", style: TextStyle(fontSize: 14.sp)),
+                              SizedBox(height: 8.h),
+                              Text("15", style: TextStyle(fontSize: 14.sp)),
                             ],
                           ),
                         ],
@@ -183,18 +180,24 @@ class OrderCompletionScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: AppSpacing.s24),
+
+              SizedBox(height: AppSpacing.s24.h),
+
+              /// NOTES
               Container(
                 decoration: BoxDecoration(
                   color: AppColors.whiteColor,
-                  borderRadius: BorderRadius.circular(AppRadius.r8),
+                  borderRadius: BorderRadius.circular(AppRadius.r8.r),
                 ),
                 child: AppTextFormField(
                   hintText: localizations.writeYourNotesHere,
                   minLines: 4,
                 ),
               ),
-              const SizedBox(height: AppSpacing.s40),
+
+              SizedBox(height: AppSpacing.s40.h),
+
+              /// BUTTON
               Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: ElevatedButton(
@@ -208,7 +211,7 @@ class OrderCompletionScreen extends StatelessWidget {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.scanderyColor,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(AppRadius.r24),
+                      borderRadius: BorderRadius.circular(AppRadius.r24.r),
                     ),
                   ),
                   child: Text(
@@ -219,6 +222,8 @@ class OrderCompletionScreen extends StatelessWidget {
                   ),
                 ),
               ),
+
+              SizedBox(height: AppSpacing.s24.h),
             ],
           ),
         ),
@@ -228,43 +233,32 @@ class OrderCompletionScreen extends StatelessWidget {
 
   Widget _buildInvoiceItem(String service, String vehicle, String price) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 16.0),
+      padding: EdgeInsets.only(bottom: 16.h),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Expanded(
             flex: 2,
             child: Text(
               service,
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w400,
-                color: AppColors.primaryColor,
-              ),
+              style: TextStyle(fontSize: 16.sp, color: AppColors.primaryColor),
             ),
           ),
+
           Expanded(
             flex: 2,
             child: Text(
               vehicle,
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w400,
-                color: AppColors.primaryColor,
-              ),
               textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 16.sp, color: AppColors.primaryColor),
             ),
           ),
+
           Expanded(
             flex: 1,
             child: Text(
               price,
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w400,
-                color: AppColors.primaryColor,
-              ),
               textAlign: TextAlign.end,
+              style: TextStyle(fontSize: 16.sp, color: AppColors.primaryColor),
             ),
           ),
         ],

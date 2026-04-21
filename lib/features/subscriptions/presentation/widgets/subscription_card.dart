@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_spacing.dart';
@@ -33,9 +34,6 @@ class SubscriptionCard extends StatefulWidget {
 }
 
 class _SubscriptionCardState extends State<SubscriptionCard> {
-
-
-
   void _showScheduleBottomSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
@@ -44,10 +42,9 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
       builder: (_) => ScheduleBottomSheet(
         onContinue: (dateTime) {
           Navigator.pop(context);
-          SubscriptionsCubit.get(context).scheduleAppointment(
-            widget.subscription.id!,
-            dateTime,
-          );
+          SubscriptionsCubit.get(
+            context,
+          ).scheduleAppointment(widget.subscription.id!, dateTime);
           _showSuccessDialog();
         },
       ),
@@ -55,10 +52,7 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
   }
 
   void _showSuccessDialog() {
-    showAppSuccessDialog(
-      context,
-      message: context.l10n.successMessage,
-    );
+    showAppSuccessDialog(context, message: context.l10n.successMessage);
   }
 
   @override
@@ -70,39 +64,45 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
       clipBehavior: Clip.none,
       children: [
         Container(
-          margin: const EdgeInsets.only(
-            top: AppSpacing.s24, 
-            bottom: AppSpacing.s16,
+          margin: EdgeInsets.only(
+            top: AppSpacing.s24.h,
+            bottom: AppSpacing.s16.h,
           ),
-          padding: const EdgeInsets.all(AppSpacing.s16),
+          padding: EdgeInsets.all(AppSpacing.s16.w),
           decoration: BoxDecoration(
             color: AppColors.whiteColor,
-            borderRadius: BorderRadius.circular(AppRadius.r24),
+            borderRadius: BorderRadius.circular(AppRadius.r24.r),
             boxShadow: AppShadows.cardShadow,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               BuildRatting(subscription: widget.subscription),
-              const SizedBox(height: AppSpacing.s16),
+              SizedBox(height: AppSpacing.s16.h),
               SubscriptionInfoRow(subscription: widget.subscription),
-              const SizedBox(height: AppSpacing.s12),
+              SizedBox(height: AppSpacing.s12.h),
               SubscriptionFooter(isPrevious: isPrev),
-              
+
               if (!isPrev && widget.subscription.nextAppointment != null) ...[
-                const SizedBox(height: AppSpacing.s16),
-                SubscriptionNextAppointment(datetime: widget.subscription.nextAppointment!),
+                SizedBox(height: AppSpacing.s16.h),
+                SubscriptionNextAppointment(
+                  datetime: widget.subscription.nextAppointment!,
+                ),
               ] else ...[
-                const SizedBox(height: AppSpacing.s16),
+                SizedBox(height: AppSpacing.s16.h),
                 SubscriptionActions(
-                  primaryBtnText: isPrev ? localizations.renewPackage : context.l10n.scheduleAppointment,
-                  primaryBtnAction: isPrev ? () {
-                    Navigator.pushNamed(
-                      context,
-                      PagesRoute.packageDetails,
-                      arguments: widget.subscription,
-                    );
-                  } : () => _showScheduleBottomSheet(context),
+                  primaryBtnText: isPrev
+                      ? localizations.renewPackage
+                      : context.l10n.scheduleAppointment,
+                  primaryBtnAction: isPrev
+                      ? () {
+                          Navigator.pushNamed(
+                            context,
+                            PagesRoute.packageDetails,
+                            arguments: widget.subscription,
+                          );
+                        }
+                      : () => _showScheduleBottomSheet(context),
                   secondaryBtnText: isPrev ? localizations.ratePackage : null,
                   secondaryBtnAction: isPrev ? widget.onRateTap : null,
                 ),
@@ -113,33 +113,30 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
         // Overlapping Image outside the card container
         Positioned(
           top: 0,
-          right: AppSpacing.s16,
+          right: AppSpacing.s16.w,
           child: Container(
             decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppRadius.r12,
+              borderRadius: BorderRadius.circular(AppRadius.r12.r),
+              border: Border.all(color: AppColors.primaryColor, width: 2.w),
             ),
-                border: Border.all(
-                  color: AppColors.primaryColor,
-                  width: 2,
-                ),),
 
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(AppRadius.r12),
+              borderRadius: BorderRadius.circular(AppRadius.r12.r),
               child: CachedNetworkImage(
                 imageUrl: widget.subscription.displayImage,
-                width: size.width * 0.32,
-                height: size.height * 0.08,
+                width: (size.width * 0.32).w,
+                height: (size.height * 0.08).h,
                 fit: BoxFit.cover,
                 placeholder: (context, url) => Container(
-                  width: size.width * 0.32,
-                  height: size.height * 0.08,
+                  width: (size.width * 0.32).w,
+                  height: (size.height * 0.08).h,
                   color: AppColors.greyColor.withOpacity(0.2),
                 ),
                 errorWidget: (context, url, error) => Container(
-                  width: size.width * 0.32,
-                  height: size.height * 0.08,
+                  width: (size.width * 0.32).w,
+                  height: (size.height * 0.08).h,
                   color: AppColors.greyColor.withOpacity(0.2),
-                  child: const Icon(Icons.error),
+                  child: Icon(Icons.error, size: 16.sp),
                 ),
               ),
             ),

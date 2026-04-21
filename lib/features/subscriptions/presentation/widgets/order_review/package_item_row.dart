@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+
 import '../../../../../core/utils/app_colors.dart';
 import '../../../../../core/utils/app_radius.dart';
 import '../../../../../core/utils/app_spacing.dart';
@@ -24,14 +26,15 @@ class PackageItemRow extends StatelessWidget {
       children: [
         InkWell(
           onTap: onDeleteTap,
-          child: const Icon(
+          child: Icon(
             Icons.delete,
             color: AppColors.scanderyColor,
-            size: 20,
+            size: 20.sp, // 👈 بدل 20
           ),
         ),
         const Spacer(),
-        const SizedBox(width: AppSpacing.s12),
+        SizedBox(width: AppSpacing.s12.w), // 👈
+
         Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -39,6 +42,8 @@ class PackageItemRow extends StatelessWidget {
               subscription.displayTitle,
               textAlign: TextAlign.end,
               style: AppTextStyles.inter400_14.copyWith(
+                // optional:
+                // fontSize: 14.sp,
                 color: AppColors.primaryColor,
               ),
             ),
@@ -46,42 +51,48 @@ class PackageItemRow extends StatelessWidget {
               '${AppLocalizations.of(context)!.price} ${subscription.displayPrice}',
               textAlign: TextAlign.end,
               style: AppTextStyles.inter400_12.copyWith(
+                // optional:
+                // fontSize: 12.sp,
                 color: AppColors.primaryColor,
               ),
             ),
           ],
         ),
-        const SizedBox(width: AppSpacing.s12),
+
+        SizedBox(width: AppSpacing.s12.w), // 👈
+
         Text(
           "X1",
           style: AppTextStyles.inter400_16.copyWith(
             color: AppColors.scanderyColor,
-            fontSize: 14,
+            fontSize: 14.sp, // 👈 بدل 14
           ),
         ),
-        const SizedBox(width: AppSpacing.s8),
+
+        SizedBox(width: AppSpacing.s8.w), // 👈
+
         Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppRadius.r8),
+            borderRadius: BorderRadius.circular(AppRadius.r8.r), // 👈
             border: Border.all(color: AppColors.primaryColor),
           ),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(AppRadius.r8),
+            borderRadius: BorderRadius.circular(AppRadius.r8.r), // 👈
             child: CachedNetworkImage(
               imageUrl: subscription.displayImage,
-              width: 50,
-              height: 48,
+              width: 50.w, // 👈 بدل 50
+              height: 48.h, // 👈 بدل 48
               fit: BoxFit.cover,
               placeholder: (context, url) => Container(
-                width: 50,
-                height: 48,
+                width: 50.w,
+                height: 48.h,
                 color: AppColors.greyColor.withOpacity(0.2),
               ),
               errorWidget: (context, url, error) => Container(
-                width: 50,
-                height: 48,
+                width: 50.w,
+                height: 48.h,
                 color: AppColors.greyColor.withOpacity(0.2),
-                child: const Icon(Icons.error, size: 16),
+                child: Icon(Icons.error, size: 16.sp), // 👈
               ),
             ),
           ),
