@@ -1,4 +1,5 @@
 import 'package:injectable/injectable.dart';
+import 'package:user_wash_go/features/layout/data/model/car_size_model.dart';
 
 import '../../../../core/common/result.dart';
 import '../../../../core/network/api_execute.dart';
@@ -12,6 +13,7 @@ abstract class VehiclesRepository {
   Future<Result<void>> addVehicle(AddVehicleRequest request);
   Future<Result<VehicleModel>> updateVehicle(UpdateVehicleRequest request);
   Future<Result<void>> deleteVehicle(int id);
+  Future<Result<List<CarSizeModel>>> getCarSizes();
 }
 
 @Injectable(as: VehiclesRepository)
@@ -31,7 +33,7 @@ class VehiclesRepositoryImpl implements VehiclesRepository {
   Future<Result<void>> addVehicle(AddVehicleRequest request) {
     return executeApi(() async {
       await remoteDataSource.addVehicle(request);
-      return null;
+      return;
     });
   }
 
@@ -46,7 +48,14 @@ class VehiclesRepositoryImpl implements VehiclesRepository {
   Future<Result<void>> deleteVehicle(int id) {
     return executeApi(() async {
       await remoteDataSource.deleteVehicle(id);
-      return null;
+      return;
+    });
+  }
+
+  @override
+  Future<Result<List<CarSizeModel>>> getCarSizes() {
+    return executeApi(() async {
+      return await remoteDataSource.getCarSizes();
     });
   }
 }

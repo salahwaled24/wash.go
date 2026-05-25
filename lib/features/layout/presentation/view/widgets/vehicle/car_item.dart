@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:user_wash_go/core/utils/app_text_style.dart';
-import 'package:user_wash_go/core/widget/app_text_form_field.dart';
-import 'package:user_wash_go/features/layout/presentation/view/widgets/vehicle/plate_widget.dart';
 import '../../../../../../core/routes/pages_route.dart';
 import '../../../../../../core/service/localization_service.dart';
 import '../../../../../../core/utils/app_colors.dart';
@@ -54,31 +52,42 @@ class CarItemWidget extends StatelessWidget {
           ),
           const SizedBox(width: AppSpacing.s12),
           BlocSelector<VehiclesCubit, VehiclesState, bool>(
-            selector: (state) => state.deletingVehicleId != null && state.deletingVehicleId == car.id,
+            selector: (state) =>
+                state.deletingVehicleId != null &&
+                state.deletingVehicleId == car.id,
             builder: (context, isDeleting) {
-              return isDeleting 
+              return isDeleting
                   ? const SizedBox(
-                      width: 24, 
-                      height: 24, 
-                      child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.scanderyColor),
+                      width: 24,
+                      height: 24,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: AppColors.scanderyColor,
+                      ),
                     )
                   : GestureDetector(
                       onTap: () => showAppConfirmDialog(
                         context,
                         message: AppLocalizations.of(context)!.deleteCar,
                         onConfirm: () {
-                          context.read<VehiclesCubit>().deleteVehicle(car.id ?? 0);
+                          context.read<VehiclesCubit>().deleteVehicle(
+                            car.id ?? 0,
+                          );
                         },
                       ),
-                      child: const Icon(Icons.delete, color: AppColors.scanderyColor),
+                      child: const Icon(
+                        Icons.delete,
+                        color: AppColors.scanderyColor,
+                      ),
                     );
             },
           ),
           const Spacer(),
           Text(
             "$numberStr  $wordAR  $wordEN",
-            textDirection: localeProvider.locale == Locale("ar") ? TextDirection
-                .rtl :TextDirection.ltr,
+            textDirection: localeProvider.locale == Locale("ar")
+                ? TextDirection.rtl
+                : TextDirection.ltr,
             style: AppTextStyles.inter400_16.copyWith(
               color: const Color(0xFF92A3C4),
               fontSize: 18,

@@ -1,8 +1,5 @@
 import 'package:injectable/injectable.dart';
 import 'package:user_wash_go/core/utils/constant_manager.dart';
-import 'package:user_wash_go/core/utils/constant_manager.dart';
-import 'package:user_wash_go/core/utils/constant_manager.dart';
-import 'package:user_wash_go/core/utils/constant_manager.dart';
 import '../service/shared_pref_helper.dart';
 
 enum UserType { user, guest }

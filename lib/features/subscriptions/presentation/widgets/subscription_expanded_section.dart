@@ -7,7 +7,6 @@ import '../../../../core/utils/app_radius.dart';
 import '../../../../core/utils/app_text_style.dart';
 import '../../../../core/service/localization_heleper.dart';
 import 'subscription_schedule_row.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SubscriptionExpandedSection extends StatelessWidget {
   final Animation<double> expandAnimation;

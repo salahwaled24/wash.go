@@ -3,11 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/common/request_state.dart';
 import '../../../../core/routes/pages_route.dart';
-import '../../../../core/service/localization_service.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/constant_manager.dart';
 import '../../../../core/widget/app_text_form_field.dart';
-import '../../../../core/widget/custom_dialog.dart';
 import '../../../../core/widget/dialog_utils.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../core/service/localization_heleper.dart';
@@ -39,7 +37,7 @@ class _ChangePasswordState extends State<ChangePassword> {
 
     final code = args["code"];
     final phone = args["phone"];
-    var tr=AppLocalizations.of(context)!;
+    var tr = AppLocalizations.of(context)!;
 
     return BlocListener<ResetPasswordViewModel, ResetPasswordState>(
       listener: (context, state) {
@@ -56,15 +54,15 @@ class _ChangePasswordState extends State<ChangePassword> {
         } else if (state.requestState == RequestState.loaded) {
           ScaffoldMessenger.of(context)
               .showSnackBar(
-             SnackBar(
-              content: Text(tr.passwordIsChangedSuccessfully),
-              duration: Duration(seconds: 1),
-            ),
-          )
+                SnackBar(
+                  content: Text(tr.passwordIsChangedSuccessfully),
+                  duration: Duration(seconds: 1),
+                ),
+              )
               .closed
               .then((_) {
-            Navigator.pushReplacementNamed(context, PagesRoute.signIn);
-          });
+                Navigator.pushReplacementNamed(context, PagesRoute.signIn);
+              });
         }
       },
       child: Scaffold(
@@ -160,7 +158,7 @@ class _ChangePasswordState extends State<ChangePassword> {
                           },
                           child: state.requestState == RequestState.loading
                               ? CircularProgressIndicator(color: Colors.white)
-                              :  Text(
+                              : Text(
                                   tr.next,
                                   style: TextStyle(
                                     fontSize: 16,

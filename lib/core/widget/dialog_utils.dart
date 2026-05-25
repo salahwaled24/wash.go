@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../service/localization_service.dart';
 import '../utils/app_colors.dart';
 
 class DialogUtils {
@@ -46,7 +44,6 @@ class DialogUtils {
     String? negativeActionName,
     void Function()? negativeAction,
   }) {
-
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -90,9 +87,10 @@ class DialogUtils {
           child: AlertDialog(
             backgroundColor: AppColors.whiteColor,
 
-            content: Text(message, style: TextStyle(
-              color: AppColors.blackColor,
-            ),),
+            content: Text(
+              message,
+              style: TextStyle(color: AppColors.blackColor),
+            ),
             title: Text(title),
             actions: actions,
           ),
@@ -100,5 +98,4 @@ class DialogUtils {
       },
     );
   }
-
 }

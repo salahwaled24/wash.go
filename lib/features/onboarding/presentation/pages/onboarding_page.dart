@@ -4,11 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:user_wash_go/core/service/shared_pref_helper.dart';
 import 'package:user_wash_go/core/utils/app_colors.dart';
 import 'package:user_wash_go/core/utils/constant_manager.dart';
-import 'package:user_wash_go/generated/l10n.dart';
 
 import '../../../../core/routes/pages_route.dart';
-import '../../../../core/session/session_manager.dart';
-import '../../../../core/di/injectable_initializer.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../cubit/onboarding_cubit.dart';
 import '../widgets/onboarding_item_widget.dart';

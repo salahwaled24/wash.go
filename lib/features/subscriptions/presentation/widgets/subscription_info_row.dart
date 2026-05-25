@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_spacing.dart';
-import '../../../../core/utils/app_radius.dart';
 import '../../../../core/utils/app_text_style.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../layout/data/model/subscription_model.dart';
@@ -15,6 +16,7 @@ class SubscriptionInfoRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
@@ -24,16 +26,21 @@ class SubscriptionInfoRow extends StatelessWidget {
             color: AppColors.scanderyColor,
           ),
         ),
-        const SizedBox(height: AppSpacing.s4),
+
+        SizedBox(height: AppSpacing.s4.r),
+
         Text(
           subscription.displayDescription,
           textAlign: TextAlign.right,
           style: AppTextStyles.inter400_14.copyWith(color: AppColors.greyColor),
         ),
-        SizedBox(height: AppSpacing.s12),
+
+        SizedBox(height: AppSpacing.s12.r),
+
         Row(
           children: [
-            const SizedBox(width: AppSpacing.s8),
+            SizedBox(width: AppSpacing.s8.r),
+
             Expanded(
               child: InfoChipWidget(
                 label: localizations.remainingWashes(
@@ -41,7 +48,9 @@ class SubscriptionInfoRow extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: AppSpacing.s8),
+
+            SizedBox(width: AppSpacing.s8.r),
+
             Expanded(
               child: InfoChipWidget(
                 icon: Icons.calendar_month_outlined,

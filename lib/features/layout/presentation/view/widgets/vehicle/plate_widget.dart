@@ -26,20 +26,67 @@ class PlateWidget extends StatefulWidget {
 
 class _PlateWidgetState extends State<PlateWidget> {
   static const Map<String, String> _enToArabicMap = {
-    'A': 'ا', 'B': 'ب', 'C': 'س', 'D': 'د', 'E': 'ع', 'F': 'ف',
-    'G': 'ج', 'H': 'ح', 'I': 'ي', 'J': 'ج', 'K': 'ك', 'L': 'ل',
-    'M': 'م', 'N': 'ن', 'O': 'و', 'P': 'ب', 'Q': 'ق', 'R': 'ر',
-    'S': 'س', 'T': 'ط', 'U': 'ي', 'V': 'ف', 'W': 'و', 'X': 'س',
-    'Y': 'ي', 'Z': 'ز',
+    'A': 'ا',
+    'B': 'ب',
+    'C': 'س',
+    'D': 'د',
+    'E': 'ع',
+    'F': 'ف',
+    'G': 'ج',
+    'H': 'ح',
+    'I': 'ي',
+    'J': 'ج',
+    'K': 'ك',
+    'L': 'ل',
+    'M': 'م',
+    'N': 'ن',
+    'O': 'و',
+    'P': 'ب',
+    'Q': 'ق',
+    'R': 'ر',
+    'S': 'س',
+    'T': 'ط',
+    'U': 'ي',
+    'V': 'ف',
+    'W': 'و',
+    'X': 'س',
+    'Y': 'ي',
+    'Z': 'ز',
   };
 
   static const Map<String, String> _arToEnglishMap = {
-    'ا': 'A', 'أ': 'A', 'إ': 'A', 'آ': 'A',
-    'ب': 'B', 'ت': 'T', 'ث': 'TH', 'ج': 'J', 'ح': 'H', 'خ': 'KH',
-    'د': 'D', 'ذ': 'Z', 'ر': 'R', 'ز': 'Z', 'س': 'S', 'ش': 'SH',
-    'ص': 'S', 'ض': 'D', 'ط': 'T', 'ظ': 'Z', 'ع': 'E', 'غ': 'GH',
-    'ف': 'F', 'ق': 'K', 'ك': 'K', 'ل': 'L', 'م': 'M', 'ن': 'N',
-    'ه': 'H', 'و': 'W', 'ي': 'Y', 'ى': 'Y',
+    'ا': 'A',
+    'أ': 'A',
+    'إ': 'A',
+    'آ': 'A',
+    'ب': 'B',
+    'ت': 'T',
+    'ث': 'TH',
+    'ج': 'J',
+    'ح': 'H',
+    'خ': 'KH',
+    'د': 'D',
+    'ذ': 'Z',
+    'ر': 'R',
+    'ز': 'Z',
+    'س': 'S',
+    'ش': 'SH',
+    'ص': 'S',
+    'ض': 'D',
+    'ط': 'T',
+    'ظ': 'Z',
+    'ع': 'E',
+    'غ': 'GH',
+    'ف': 'F',
+    'ق': 'K',
+    'ك': 'K',
+    'ل': 'L',
+    'م': 'M',
+    'ن': 'N',
+    'ه': 'H',
+    'و': 'W',
+    'ي': 'Y',
+    'ى': 'Y',
   };
 
   @override
@@ -73,7 +120,8 @@ class _PlateWidgetState extends State<PlateWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final isPrivate = widget.carType == AppLocalizations.of(context)!.privateCar;
+    final isPrivate =
+        widget.carType == AppLocalizations.of(context)!.privateCar;
     final plateColor = isPrivate ? AppColors.orangeColor : AppColors.redColor;
     final textColor = isPrivate ? AppColors.blackColor : AppColors.whiteColor;
     final borderColor = isPrivate ? AppColors.blackColor : AppColors.whiteColor;
@@ -100,26 +148,19 @@ class _PlateWidgetState extends State<PlateWidget> {
           child: IntrinsicHeight(
             child: Row(
               children: [
-                Expanded(
-                  flex: 3,
-                  child: _buildNumbersField(textColor),
-                ),
-                VerticalDivider(
-                  color: borderColor,
-                  thickness: 1.5,
-                  width: .9,
-                ),
-                Expanded(
-                  flex: 4,
-                  child: _buildLettersField(textColor),
-                ),
+                Expanded(flex: 3, child: _buildNumbersField(textColor)),
+                VerticalDivider(color: borderColor, thickness: 1.5, width: .9),
+                Expanded(flex: 4, child: _buildLettersField(textColor)),
                 VerticalDivider(color: borderColor, thickness: 1.5, width: .9),
                 Expanded(
                   flex: 2,
                   child: Center(
                     child: Text(
                       AppLocalizations.of(context)!.oman,
-                      style: AppTextStyles.inter400_14.copyWith(color: textColor, fontSize: 18),
+                      style: AppTextStyles.inter400_14.copyWith(
+                        color: textColor,
+                        fontSize: 18,
+                      ),
                     ),
                   ),
                 ),
@@ -140,7 +181,10 @@ class _PlateWidgetState extends State<PlateWidget> {
           readOnly: widget.isReadOnly,
           textAlign: TextAlign.center,
           keyboardType: TextInputType.number,
-          style: AppTextStyles.inter500_18.copyWith(color: textColor, letterSpacing: AppSpacing.s4),
+          style: AppTextStyles.inter500_18.copyWith(
+            color: textColor,
+            letterSpacing: AppSpacing.s4,
+          ),
           decoration: InputDecoration(
             isDense: true,
             border: InputBorder.none,
@@ -149,7 +193,10 @@ class _PlateWidgetState extends State<PlateWidget> {
             disabledBorder: InputBorder.none,
             errorBorder: InputBorder.none,
             hintText: "-",
-            hintStyle: TextStyle(color: textColor.withOpacity(0.7), fontSize: 18),
+            hintStyle: TextStyle(
+              color: textColor.withOpacity(0.7),
+              fontSize: 18,
+            ),
             contentPadding: EdgeInsets.zero,
           ),
         ),
@@ -173,7 +220,10 @@ class _PlateWidgetState extends State<PlateWidget> {
               readOnly: widget.isReadOnly,
               textAlign: TextAlign.center,
               inputFormatters: [ArabicTransliteratorFormatter(_enToArabicMap)],
-              style: AppTextStyles.inter500_18.copyWith(color: textColor, letterSpacing: AppSpacing.s4),
+              style: AppTextStyles.inter500_18.copyWith(
+                color: textColor,
+                letterSpacing: AppSpacing.s4,
+              ),
               decoration: InputDecoration(
                 isDense: true,
                 border: InputBorder.none,
@@ -182,7 +232,10 @@ class _PlateWidgetState extends State<PlateWidget> {
                 disabledBorder: InputBorder.none,
                 errorBorder: InputBorder.none,
                 hintText: "- -",
-                hintStyle: TextStyle(color: textColor.withOpacity(0.7), fontSize: 18),
+                hintStyle: TextStyle(
+                  color: textColor.withOpacity(0.7),
+                  fontSize: 18,
+                ),
                 contentPadding: EdgeInsets.zero,
               ),
             ),
@@ -212,7 +265,10 @@ class ArabicTransliteratorFormatter extends TextInputFormatter {
   ArabicTransliteratorFormatter(this.translationMap);
 
   @override
-  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
     String newText = '';
     for (int i = 0; i < newValue.text.length; i++) {
       String char = newValue.text[i].toUpperCase();
@@ -222,9 +278,6 @@ class ArabicTransliteratorFormatter extends TextInputFormatter {
         newText += char;
       }
     }
-    return TextEditingValue(
-      text: newText,
-      selection: newValue.selection,
-    );
+    return TextEditingValue(text: newText, selection: newValue.selection);
   }
 }

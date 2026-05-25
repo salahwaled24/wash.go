@@ -81,7 +81,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pleasEnterYourEmail => 'يرجي ادخال البريد الالكتروني';
 
   @override
-  String get passwordMustBeAtLeast8Characters => 'يجب أن تكون كلمة المرور 6 أحرف على الأقل';
+  String get passwordMustBeAtLeast8Characters =>
+      'يجب أن تكون كلمة المرور 6 أحرف على الأقل';
 
   @override
   String get enterYourPhone => 'أدخل رقم الجوال';
@@ -132,7 +133,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get setting => 'الاعدادات';
 
   @override
-  String get pleaseAllowTheAppToAccessYourLocationFromYourDeviceSettings => 'يرجى السماح للتطبيق بالوصول للموقع من إعدادات الجهاز';
+  String get pleaseAllowTheAppToAccessYourLocationFromYourDeviceSettings =>
+      'يرجى السماح للتطبيق بالوصول للموقع من إعدادات الجهاز';
 
   @override
   String get numberOfUpcomingBookings => 'عدد الحجوزات القادمة';
@@ -168,7 +170,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get changeStatus => 'تغيير الحالة';
 
   @override
-  String get areYouSureYouWantToChangeTheStatus => 'هل أنت متأكد أنك تريد تغيير الحالة؟';
+  String get areYouSureYouWantToChangeTheStatus =>
+      'هل أنت متأكد أنك تريد تغيير الحالة؟';
 
   @override
   String get inRoad => 'في الطريق';
@@ -216,7 +219,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noProblemTypesAreAvailable => 'لا توجد أنواع مشاكل متاحة';
 
   @override
-  String get anErrorOccurredWhileLoadingProblems => 'حدث خطأ أثناء تحميل المشاكل';
+  String get anErrorOccurredWhileLoadingProblems =>
+      'حدث خطأ أثناء تحميل المشاكل';
 
   @override
   String get typeTheReason => 'اكتب سبب المشكلة';
@@ -228,7 +232,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get areYouSureYouWantToLogout => 'هل انت متاكد من تسجيل الخروج؟';
 
   @override
-  String get thePhoneNumberMustBe10DigitsLong => 'رقم الجوال يجب أن يكون 10 أرقام عند البدء بـ 0';
+  String get thePhoneNumberMustBe10DigitsLong =>
+      'رقم الجوال يجب أن يكون 10 أرقام عند البدء بـ 0';
 
   @override
   String get thePhoneNumberMustBe9Digits => 'رقم الجوال يجب أن يكون 9 أرقام';
@@ -303,7 +308,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get price => 'السعر';
 
   @override
-  String get packageDescriptionPlaceholder => 'وصف للمنتج ووصف تعريفي للباقة يوضح تفاصيل الخدمة';
+  String get packageDescriptionPlaceholder =>
+      'وصف للمنتج ووصف تعريفي للباقة يوضح تفاصيل الخدمة';
 
   @override
   String get washProcess => 'عملية غسيل';
@@ -404,13 +410,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get saveButton => 'حفظ';
 
   @override
-  String get termsAndConditionsContent => 'توضح هذه السياسة كيفية جمع بياناتك الشخصية واستخدامها وحمايتها.\nتعمل إيزاك بصفتها مدير بيانات (Data Controller)\nفيما يتعلق بالبيانات الشخصية التي تتم معالجتها.\nبقيامك بتزويدنا ببياناتك الشخصية أو باستخدامك لخدماتنا، فإنك تقرّ بموافقتك على جمع ومعالجة واستخدام بياناتك وفقاً لهذه السياسة.\nوفي حال عدم موافقتك، يرجى الامتناع عن تزويدنا ببياناتك، مع العلم أن عدم تقديم بعض البيانات قد يحد من قدرتنا على تقديم خدماتنا أو الرد على استفساراتك.';
+  String get termsAndConditionsContent =>
+      'توضح هذه السياسة كيفية جمع بياناتك الشخصية واستخدامها وحمايتها.\nتعمل إيزاك بصفتها مدير بيانات (Data Controller)\nفيما يتعلق بالبيانات الشخصية التي تتم معالجتها.\nبقيامك بتزويدنا ببياناتك الشخصية أو باستخدامك لخدماتنا، فإنك تقرّ بموافقتك على جمع ومعالجة واستخدام بياناتك وفقاً لهذه السياسة.\nوفي حال عدم موافقتك، يرجى الامتناع عن تزويدنا ببياناتك، مع العلم أن عدم تقديم بعض البيانات قد يحد من قدرتنا على تقديم خدماتنا أو الرد على استفساراتك.';
 
   @override
   String get packageTitle => 'باقة الغسيل الذهبية';
 
   @override
-  String get description => 'وصف المنتج ووصف تعريفي الباقة ووصف المنتج ووصف تعريفي الباقة';
+  String get description =>
+      'وصف المنتج ووصف تعريفي الباقة ووصف المنتج ووصف تعريفي الباقة';
 
   @override
   String get deleteAccount => 'حذف الحساب';

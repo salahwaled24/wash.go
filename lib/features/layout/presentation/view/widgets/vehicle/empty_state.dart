@@ -5,7 +5,6 @@ import '../../../../../../core/routes/pages_route.dart';
 
 import '../../../../../../core/utils/app_assets.dart';
 import '../../../../../../core/utils/app_colors.dart';
-import '../../../../../../core/utils/app_radius.dart';
 import '../../../../../../core/utils/app_spacing.dart';
 import '../../../../../../core/utils/app_text_style.dart';
 import '../../../../../../l10n/app_localizations.dart';
@@ -32,10 +31,12 @@ class EmptyStateWidget extends StatelessWidget {
             ),
           ),
           Expanded(child: const SizedBox(height: AppSpacing.s32)),
-          CustomAddCarButton(onPressed: () {
-            context.read<VehiclesCubit>().showAddVehicleForm();
-            Navigator.pushNamed(context, PagesRoute.addVehicle);
-          }),
+          CustomAddCarButton(
+            onPressed: () {
+              context.read<VehiclesCubit>().showAddVehicleForm();
+              Navigator.pushNamed(context, PagesRoute.addVehicle);
+            },
+          ),
           SizedBox(height: size.height * .02),
         ],
       ),

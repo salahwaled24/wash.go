@@ -7,7 +7,6 @@ import '../../../../core/routes/pages_route.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/constant_manager.dart';
 import '../../../../core/widget/app_text_form_field.dart';
-import '../../../../core/widget/custom_dialog.dart';
 import '../../../../core/widget/dialog_utils.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../core/service/localization_heleper.dart';
@@ -35,7 +34,7 @@ class _ForgetPasswordState extends State<ForgetPassword> {
 
   @override
   Widget build(BuildContext context) {
-    var tr=AppLocalizations.of(context)!;
+    var tr = AppLocalizations.of(context)!;
 
     return BlocListener<SendCodeViewModel, SendCodeState>(
       listenWhen: (previous, current) =>
@@ -108,7 +107,8 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                     ),
                     controller: phoneController,
                     focusNode: _focusNode,
-                    validator: (value) => PhoneUtils.validatePhone(value, context),
+                    validator: (value) =>
+                        PhoneUtils.validatePhone(value, context),
                   ),
                   const SizedBox(height: 16),
                   BlocBuilder<SendCodeViewModel, SendCodeState>(

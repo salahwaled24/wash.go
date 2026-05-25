@@ -10,6 +10,7 @@ import '../../features/profile/data/model/profile_model.dart';
 import '../utils/endpoints.dart';
 import '../../features/layout/data/model/add_vehicle_request.dart';
 import '../../features/layout/data/model/update_vehicle_request.dart';
+import '../../features/layout/data/model/car_size_model.dart';
 
 part 'api_client.g.dart';
 
@@ -30,9 +31,9 @@ abstract class ApiClient {
 
   @GET("${Endpoints.verifyCode}/{phoneNumber}/{code}")
   Future<dynamic> verifyCode(
-      @Path("phoneNumber") String phoneNumber,
-      @Path("code") String code,
-      );
+    @Path("phoneNumber") String phoneNumber,
+    @Path("code") String code,
+  );
 
   @POST(Endpoints.resetPassword)
   Future<String> resetPassword(@Body() Map<String, dynamic> body);
@@ -66,4 +67,7 @@ abstract class ApiClient {
 
   @GET(Endpoints.getCurrentSubscriptions)
   Future<List<SubscriptionModel>> getCurrentSubscriptions();
+
+  @GET(Endpoints.getCarSizes)
+  Future<List<CarSizeModel>> getcarsize();
 }

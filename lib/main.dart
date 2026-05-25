@@ -12,7 +12,6 @@ import 'core/routes/routes_generator.dart';
 import 'core/service/bloc_observer.dart';
 import 'core/service/easy_loading_service.dart';
 import 'core/session/session_manager.dart';
-import 'core/utils/app_theme.dart';
 import 'core/utils/constant_manager.dart';
 import 'l10n/app_localizations.dart';
 
@@ -92,7 +91,7 @@ class MyApp extends StatelessWidget {
 
             child = EasyLoading.init()(context, child);
 
-            return DevicePreview.appBuilder(context, child!);
+            return DevicePreview.appBuilder(context, child);
           },
         );
       },

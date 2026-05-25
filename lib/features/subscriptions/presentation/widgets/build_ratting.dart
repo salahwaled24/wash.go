@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../../core/utils/app_colors.dart';
-import '../../../../core/utils/app_spacing.dart';
-import '../../../../core/utils/app_radius.dart';
-import '../../../../core/utils/app_text_style.dart';
 import '../../../layout/data/model/subscription_model.dart';
 
 class BuildRatting extends StatelessWidget {

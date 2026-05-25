@@ -18,19 +18,13 @@ class CartCubit extends Cubit<CartState> {
     if (state.hasOrder) {
       if (state.currentOrder?.id == newOrder.id) {
         // If it's literally the same order, just navigate
-        Navigator.pushNamed(
-          context,
-          PagesRoute.orderReview,
-        );
+        Navigator.pushNamed(context, PagesRoute.orderReview);
       } else {
         _showReplaceDialog(context, newOrder);
       }
     } else {
       emit(CartState(currentOrder: newOrder));
-      Navigator.pushNamed(
-        context,
-        PagesRoute.orderReview,
-      );
+      Navigator.pushNamed(context, PagesRoute.orderReview);
     }
   }
 
@@ -43,10 +37,7 @@ class CartCubit extends Cubit<CartState> {
       negativeActionName: AppLocalizations.of(context)!.cancel,
       postAction: () {
         emit(CartState(currentOrder: newOrder));
-        Navigator.pushNamed(
-          context,
-          PagesRoute.orderReview,
-        );
+        Navigator.pushNamed(context, PagesRoute.orderReview);
       },
     );
   }

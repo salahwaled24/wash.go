@@ -14,7 +14,6 @@ import '../../manager/vehicles_cubit/vehicles_cubit.dart';
 import '../../manager/vehicles_cubit/vehicles_state.dart';
 import '../widgets/vehicle/car_list.dart';
 import '../widgets/vehicle/empty_state.dart';
-import '../widgets/vehicle/add_car_form.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class VehiclesTab extends StatelessWidget {

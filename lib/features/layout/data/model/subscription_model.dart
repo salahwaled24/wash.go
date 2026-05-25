@@ -45,10 +45,12 @@ class SubscriptionModel extends Equatable {
 
   String get displayTitle => name ?? '';
   String get displayDescription => description ?? '';
-  String get displayImage => (imageUrl == null || imageUrl!.isEmpty) ? 'https://ui-avatars.com/api/?name=WashGo' : imageUrl!;
+  String get displayImage => (imageUrl == null || imageUrl!.isEmpty)
+      ? 'https://ui-avatars.com/api/?name=WashGo'
+      : imageUrl!;
   double get displayRating => rating ?? 0.0;
   double get displayPrice => price ?? 0.0;
-  int get remainingWashes => usedCount!;
+  int get remainingWashes => usedCount ?? 0;
 
   SubscriptionModel copyWith({
     int? id,

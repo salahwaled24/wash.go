@@ -6,7 +6,6 @@ import '../../../../core/common/request_state.dart';
 import '../../../../core/routes/pages_route.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/constant_manager.dart';
-import '../../../../core/widget/custom_dialog.dart';
 import '../../../../core/widget/dialog_utils.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../core/service/localization_heleper.dart';
@@ -14,7 +13,6 @@ import '../manager/verify_code_cubit/verify_code_state.dart';
 import '../manager/verify_code_cubit/verify_code_view_model.dart';
 
 class OtpScreen extends StatefulWidget {
-
   const OtpScreen({super.key});
 
   @override
@@ -28,10 +26,11 @@ class _OtpScreenState extends State<OtpScreen> {
     otpController.dispose();
     super.dispose();
   }
+
   @override
   Widget build(BuildContext context) {
-    var arg=ModalRoute.of(context)!.settings.arguments as String;
-    var tr=AppLocalizations.of(context)!;
+    var arg = ModalRoute.of(context)!.settings.arguments as String;
+    var tr = AppLocalizations.of(context)!;
 
     return BlocListener<VerifyCodeViewModel, VerifyCodeState>(
       listener: (context, state) {
@@ -49,10 +48,7 @@ class _OtpScreenState extends State<OtpScreen> {
           Navigator.pushNamed(
             context,
             PagesRoute.changePassword,
-            arguments: {
-              "code": otpController.text,
-              "phone": arg,
-            },
+            arguments: {"code": otpController.text, "phone": arg},
           );
         }
       },

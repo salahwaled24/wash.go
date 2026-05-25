@@ -24,14 +24,19 @@ class SubscriptionsCubit extends Cubit<SubscriptionsState> {
       return;
     }
 
-    emit(state.copyWith(
-      currentState: RequestState.loading,
-      allState: RequestState.loading,
-    ));
+    emit(
+      state.copyWith(
+        currentState: RequestState.loading,
+        allState: RequestState.loading,
+      ),
+    );
 
     final results = await Future.wait([
       _repository.getCurrentSubscriptions(),
-      _repository.getSubscriptions(1, 100), // Request a large page for 'all' mapping or typical pagination
+      _repository.getSubscriptions(
+        1,
+        100,
+      ), // Request a large page for 'all' mapping or typical pagination
     ]);
 
     final currentResult = results[0];
@@ -44,7 +49,8 @@ class SubscriptionsCubit extends Cubit<SubscriptionsState> {
       case Success<List<SubscriptionModel>>(:final data):
         currentSubs = data.map((e) => e.copyWith(isPrevious: false)).toList();
         newCurrentState = RequestState.loaded;
-      case Error<List<SubscriptionModel>>():
+      case Error<List<SubscriptionModel>>(:final failure):
+        print("erorrr//  $failure.errorkey ");
         newCurrentState = RequestState.error;
     }
     List<SubscriptionModel> allSubs = [];
@@ -53,17 +59,20 @@ class SubscriptionsCubit extends Cubit<SubscriptionsState> {
       case Success<List<SubscriptionModel>>(:final data):
         allSubs = data.map((e) => e.copyWith(isPrevious: true)).toList();
         newAllState = RequestState.loaded;
-      case Error<List<SubscriptionModel>>():
+      case Error<List<SubscriptionModel>>(:final failure):
+        print("erorr//     $failure.errorkey");
         newAllState = RequestState.error;
     }
 
-    emit(state.copyWith(
-      currentSubscriptions: currentSubs,
-      allSubscriptions: allSubs,
-      currentState: newCurrentState,
-      allState: newAllState,
-      isInitialized: true,
-    ));
+    emit(
+      state.copyWith(
+        currentSubscriptions: currentSubs,
+        allSubscriptions: allSubs,
+        currentState: newCurrentState,
+        allState: newAllState,
+        isInitialized: true,
+      ),
+    );
   }
 
   void toggleExpand(int id) {

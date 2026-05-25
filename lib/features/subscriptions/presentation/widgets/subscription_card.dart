@@ -5,7 +5,6 @@ import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_spacing.dart';
 import '../../../../core/utils/app_radius.dart';
 import '../../../../core/utils/app_shadows.dart';
-import '../../../../core/utils/app_text_style.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../core/routes/pages_route.dart';
 import '../../../layout/data/model/subscription_model.dart';
