@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:retrofit/error_logger.dart';
 import 'package:retrofit/http.dart';
+import 'package:user_wash_go/features/contact_us/presentation/view/support_response_model.dart';
 
 import '../../features/auth/data/model/login_response_model.dart';
 import '../../features/layout/data/model/subscription_model.dart';
@@ -70,4 +71,7 @@ abstract class ApiClient {
 
   @GET(Endpoints.getCarSizes)
   Future<List<CarSizeModel>> getcarsize();
+
+  @POST(Endpoints.support)
+  Future<SupportResponseModel> supportUs(@Body() Map<String, dynamic> body);
 }

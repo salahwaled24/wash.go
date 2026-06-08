@@ -16,4 +16,5 @@ abstract class Endpoints {
   static const String getCurrentSubscriptions =
       '$baseUrl/api/MSubscription/current';
   static const String getCarSizes = "$baseUrl/api/DCarSize";
+  static const String support = '$baseUrl/api/MSupport';
 }

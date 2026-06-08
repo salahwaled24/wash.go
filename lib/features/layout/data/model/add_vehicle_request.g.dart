@@ -19,8 +19,8 @@ AddVehicleRequest _$AddVehicleRequestFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$AddVehicleRequestToJson(AddVehicleRequest instance) =>
     <String, dynamic>{
-      'id': instance.id,
-      'mobileUserId': instance.mobileUserId,
+      'id': ?instance.id,
+      'mobileUserId': ?instance.mobileUserId,
       'carSizeId': instance.carSizeId,
       'numberAR': instance.numberAR,
       'numberEN': instance.numberEN,

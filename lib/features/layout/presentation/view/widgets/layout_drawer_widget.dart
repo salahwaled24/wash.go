@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:user_wash_go/core/utils/app_assets.dart';
+import 'package:user_wash_go/features/contact_us/presentation/view/contact_us_screen.dart';
 import 'package:user_wash_go/l10n/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:provider/provider.dart';
@@ -20,7 +21,7 @@ class LayoutDrawerWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    
+
     return Drawer(
       backgroundColor: AppColors.whiteColor,
       shape: const RoundedRectangleBorder(
@@ -41,7 +42,10 @@ class LayoutDrawerWidget extends StatelessWidget {
                         padding: const EdgeInsets.all(4),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          border: Border.all(color: AppColors.blueColor.withOpacity(0.2), width: 1),
+                          border: Border.all(
+                            color: AppColors.blueColor.withOpacity(0.2),
+                            width: 1,
+                          ),
                         ),
                         child: Image.asset(
                           IconAssets.userIcon,
@@ -51,7 +55,9 @@ class LayoutDrawerWidget extends StatelessWidget {
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        isGuest ? localizations.guestLogin : (state.profile?.fullName ?? ''),
+                        isGuest
+                            ? localizations.guestLogin
+                            : (state.profile?.fullName ?? ''),
                         style: AppTextStyles.inter600_18.copyWith(
                           color: AppColors.scanderyColor,
                         ),
@@ -59,19 +65,21 @@ class LayoutDrawerWidget extends StatelessWidget {
                     ],
                   ),
                 ),
-                
+
                 const SizedBox(height: 48),
-                
+
                 if (!isGuest)
                   _buildDrawerItem(
                     title: localizations.profile,
                     icon: Icons.person_outline,
                     onTap: () {
-                      Navigator.pop(context);
-                      Navigator.pushNamed(context, PagesRoute.profile);
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => ContactUsScreen()),
+                      );
                     },
                   ),
-                
+
                 _buildDrawerItem(
                   title: localizations.contactUs,
                   icon: Icons.headset_mic_outlined,
@@ -80,7 +88,7 @@ class LayoutDrawerWidget extends StatelessWidget {
                     Navigator.pushNamed(context, PagesRoute.contactUs);
                   },
                 ),
-                
+
                 _buildDrawerItem(
                   title: localizations.termsAndConditions,
                   icon: Icons.description_outlined,
@@ -104,7 +112,11 @@ class LayoutDrawerWidget extends StatelessWidget {
                     } else {
                       await getIt.get<SessionManager>().logout();
                       getIt.get<ProfileCubit>().clearCache();
-                      Navigator.pushNamedAndRemoveUntil(context, PagesRoute.signIn, (route) => false);
+                      Navigator.pushNamedAndRemoveUntil(
+                        context,
+                        PagesRoute.signIn,
+                        (route) => false,
+                      );
                     }
                   },
                   isLogout: true,
@@ -118,7 +130,10 @@ class LayoutDrawerWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildLanguageItem(BuildContext context, AppLocalizations localizations) {
+  Widget _buildLanguageItem(
+    BuildContext context,
+    AppLocalizations localizations,
+  ) {
     final localeProvider = Provider.of<LocaleProvider>(context);
     final isArabic = localeProvider.locale.languageCode == 'ar';
 
@@ -181,11 +196,7 @@ class LayoutDrawerWidget extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 12),
-            Icon(
-              icon,
-              color: AppColors.blueColor.withOpacity(0.3),
-              size: 24,
-            ),
+            Icon(icon, color: AppColors.blueColor.withOpacity(0.3), size: 24),
           ],
         ),
       ),

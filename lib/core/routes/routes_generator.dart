@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:user_wash_go/core/network/api_client.dart';
 import 'package:user_wash_go/core/routes/pages_route.dart';
+import 'package:user_wash_go/features/contact_us/data/cubit/support_cubit.dart';
+import 'package:user_wash_go/features/contact_us/data/remote_data_source.dart';
+import 'package:user_wash_go/features/contact_us/data/repositry/suppoert_repo.dart';
 import 'package:user_wash_go/features/layout/presentation/manager/home_tab_cubit/home_cubit.dart';
 import 'package:user_wash_go/features/layout/presentation/view/layout_screen.dart';
 import 'package:user_wash_go/core/manager/cart_cubit/cart_cubit.dart';
@@ -115,7 +119,12 @@ class RoutesGenerator {
         );
       case PagesRoute.contactUs:
         return MaterialPageRoute(
-          builder: (context) => const ContactUsScreen(),
+          builder: (context) => BlocProvider(
+            create: (_) => SupportCubit(
+              SupportRepository(SupportRemoteDataSource(getIt<ApiClient>())),
+            ),
+            child: const ContactUsScreen(),
+          ),
           settings: settings,
         );
       case PagesRoute.addVehicle:
